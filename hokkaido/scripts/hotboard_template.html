@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>삿포로·오타루 핫플 랭킹</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F7FA; --card:#FFF; --ink:#1A2433; --sub:#64748B; --faint:#94A3B8;
+  --line:#E6EAF0; --blue:#1A6DF2; --blue-deep:#1257C8; --blue-soft:#EBF2FE;
+  --star:#F59E0B; --hot:#F43F5E; --hot-soft:#FFF0F3; --warn:#C2410C; --warn-soft:#FEF1E7;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'IBM Plex Sans KR',sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
+.mono{font-family:'IBM Plex Mono',monospace}
+.wrap{max-width:680px;margin:0 auto;padding:0 0 120px}
+a{color:inherit;text-decoration:none}
+img{display:block;background:#DDE3EA}
+
+.hero{padding:26px 18px 12px}
+.hero .k{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;color:var(--hot);font-weight:700}
+.hero h1{font-size:23px;font-weight:700;letter-spacing:-.02em;margin:6px 0 4px}
+.hero p{font-size:13px;color:var(--sub)}
+.hero p b{color:var(--ink);font-weight:600}
+
+.tabs{display:flex;gap:6px;position:sticky;top:0;background:linear-gradient(var(--bg) 84%,rgba(245,247,250,0));padding:10px 18px 12px;z-index:20;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex-shrink:0;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 15px;font-family:inherit;font-size:13px;font-weight:600;color:var(--sub);cursor:pointer;white-space:nowrap;transition:.15s}
+.tabs button.on{border-color:var(--ink);color:#fff;background:var(--ink)}
+.tabs button small{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--faint);margin-left:3px}
+.tabs button.on small{color:#B7C3D4}
+
+.pane{display:none;padding:4px 18px 0}
+.pane.on{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* rank card */
+.rc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:14px;box-shadow:0 2px 10px rgba(26,36,51,.04)}
+.rc .car{position:relative}
+.rc .imgs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rc .imgs::-webkit-scrollbar{display:none}
+.rc .imgs img{flex:0 0 100%;width:100%;aspect-ratio:16/9;object-fit:cover;scroll-snap-align:start}
+.rc .rank{position:absolute;left:0;top:0;background:rgba(12,18,28,.82);color:#fff;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:15px;padding:7px 13px 8px;border-radius:0 0 14px 0;letter-spacing:-.02em}
+.rc .rank em{font-style:normal;font-size:9.5px;font-weight:600;color:#FF8FA3;display:block;letter-spacing:.14em;margin-bottom:-2px}
+.rc .vc{position:absolute;left:10px;bottom:10px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:700;color:#fff;background:rgba(12,18,28,.72);border-radius:7px;padding:3.5px 8px}
+.rc .tbadge{position:absolute;right:10px;top:10px;font-size:11px;font-weight:700;color:#fff;border-radius:99px;padding:5px 11px;display:none}
+.rc[data-tier] .tbadge{display:block}
+.rc[data-tier="1"] .tbadge{background:#F43F5E}.rc[data-tier="2"] .tbadge{background:#1A6DF2}
+.rc[data-tier="3"] .tbadge{background:#0EA5E9}.rc[data-tier="4"] .tbadge{background:#94A3B8}
+.rc[data-tier="1"]{border-color:#F43F5E;box-shadow:0 0 0 1.5px rgba(244,63,94,.35)}
+.rc[data-tier="2"]{border-color:#1A6DF2;box-shadow:0 0 0 1.5px rgba(26,109,242,.3)}
+.rc[data-tier="3"]{border-color:#0EA5E9;box-shadow:0 0 0 1.5px rgba(14,165,233,.3)}
+.rc[data-tier="4"]{border-color:#94A3B8}
+.tiers{display:flex;gap:5px;margin-top:10px}
+.tiers button{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:7px 2px 6px;font-family:inherit;font-size:10.5px;font-weight:700;color:var(--sub);cursor:pointer;line-height:1.25;transition:.12s}
+.tiers button em{display:block;font-style:normal;font-size:14px;margin-bottom:1px}
+.tiers button.on{color:#fff;border-color:transparent}
+.tiers button[data-t="1"].on{background:#F43F5E}.tiers button[data-t="2"].on{background:#1A6DF2}
+.tiers button[data-t="3"].on{background:#0EA5E9}.tiers button[data-t="4"].on{background:#94A3B8}
+.rc .cdots{position:absolute;right:10px;bottom:12px;display:flex;gap:4px}
+.rc .cdots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.55)}
+.rc .cdots i.on{background:#fff}
+.rc .bd{padding:12px 14px 13px}
+.rc .nm{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rc .nm b{font-size:16.5px;font-weight:700;letter-spacing:-.01em}
+.rc .nm .area{font-size:11px;color:var(--faint);font-weight:500}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.chip{font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--sub)}
+.chip.yt{background:#FEECEC;color:#DC2626}
+.chip.gm{background:#FFF7E6;color:#B45309}
+.chip.hook{background:var(--blue-soft);color:var(--blue-deep);font-family:'IBM Plex Sans KR',sans-serif}
+.chip.warn{background:var(--warn-soft);color:var(--warn);font-family:'IBM Plex Sans KR',sans-serif}
+.rc .why{font-size:12.5px;color:var(--sub);line-height:1.55;margin-top:8px}
+.rc .lk{display:flex;gap:16px;margin-top:10px;border-top:1px solid var(--line);padding-top:9px}
+.rc .lk a{font-size:11.5px;font-weight:700;color:var(--blue)}
+
+footer{font-size:11px;color:var(--faint);line-height:1.7;padding:16px 18px 0}
+
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:30}
+.bar .in{max-width:680px;margin:0 auto;padding:11px 18px calc(11px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px}
+.bar .label{font-size:11px;color:var(--sub)}
+.bar .amt{font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:700}
+.bar .amt b{color:var(--hot)}
+.bar .next{margin-left:auto;border:none;border-radius:12px;padding:11px 18px;font-family:inherit;font-size:13px;font-weight:700;background:var(--ink);color:#fff;cursor:pointer}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <div class="k">SAPPORO · OTARU — HOT RIGHT NOW</div>
+  <h1>지금 SNS에서 핫한 곳, 전부 검증했습니다</h1>
+  <p>랭킹 근거는 추측이 아니라 실데이터 — <b>▶ 유튜브 조회수</b> × <b>★ 구글맵 평점·리뷰 수</b>에 미슐랭·방송·릴스 같은 후킹 팩트를 더해 매겼습니다. 카드를 옆으로 넘기면 사진이 더 나와요. 각 카드에서 <b>꼭 넣어줘 / 웬만하면 / 근처면 들르기 / 글쎄</b> 4단계로 마음의 온도를 표시하면, 그 우선순위대로 동선을 짜드립니다.</p>
+</div>
+
+<nav class="tabs" id="tabs"></nav>
+<div id="panes"></div>
+
+<footer>
+랭킹은 유튜브 최고 조회수·구글 평점·리뷰 수를 종합한 에디터 산정(2026.07 조사 시점). 조회수·평점·리뷰 수는 전부 실데이터이며 썸네일은 파일에 내장. 네이버 블로그·인스타 해시태그 수는 크롤링이 차단되어 지표에서 제외했습니다(정직하게 씀). 아고다·클룩 버튼은 실시간 가격 페이지로, 블로그·쇼츠 버튼은 해당 검색 결과로 바로 이동합니다. 다음 단계: 우선순위(🔥👍📍🤔)를 반영해 동선·일정 자동 생성.
+</footer>
+</div>
+
+<div class="bar">
+  <div class="in">
+    <div>
+      <div class="label">내 우선순위</div>
+      <div class="amt"><span id="favN" style="font-size:13px">0</span><span id="favHint" style="font-size:11px;color:var(--faint);font-weight:500"> — 카드에서 우선순위를 골라보세요</span></div>
+    </div>
+    <button class="next" id="copyFav">우선순위 복사</button>
+  </div>
+</div>
+
+<script>
+const THUMBS = __THUMBS__;
+// vids:[{id,label}] — label은 유튜브 실조회수. hook: 후킹 팩트 칩. warn: 주의 칩.
+const CATS=[
+{key:'food',name:'맛집',items:[
+ {nm:'가라쿠 본점',area:'삿포로 스스키노',star:4.3,rev:5243,vids:[{id:'6CT5XCZ4H10',l:'▶ 158만회 먹방'},{id:'7J-VJnyFHrM',l:'▶ 3.2천회 리뷰'},{id:'Of3Tpgc-xhk',l:'▶ 31.7만회 브이로그'}],hook:['수프카레 1티어','웨이팅 성지'],why:'삿포로 수프카레 검색량 1위. 158만회 먹방의 그 집 — 여행 전 필수 시청 영상마다 등장한다.',pid:'ChIJQ21rhoMpC18RmzhfndITzug',q:'Soup Curry GARAKU Sapporo'},
+ {nm:'우타리 (화로구이)',area:'삿포로 스스키노',star:4.7,rev:1637,vids:[{id:'ngfpK3zG2-U',l:'▶ 122만회 밀착 다큐'},{id:'TguWTbNLlmY',l:'▶ 23.7만회 노포 탐방'}],hook:['1954년 노포','평점 4.7'],why:'1954년 개업 화롯가 노포. 일본 유튜브에서 122만회 밀착 다큐가 터지며 외국인 성지가 됐다.',pid:'ChIJqd783YUpC18RmkVjX3qjO88',q:'Utari robata Sapporo'},
+ {nm:'스미레 스스키노점',area:'삿포로 스스키노',star:3.9,rev:3532,vids:[{id:'6x3iYUlTC0Y',l:'▶ 56.7만회 먹방'},{id:'IyYvg7I615g',l:'▶ 미소라멘 성지순례'}],hook:['미소라멘 교과서'],why:'삿포로 미소라멘의 원류 계보. 조회수는 폭발, 평점은 3.9 — "관광객 줄이 너무 길다"는 게 감점 사유.',warn:['호불호 리뷰 존재'],pid:'ChIJ7eJAZIQpC18Rzy6RhCEmr4c',q:'Sumire Susukino Sapporo'},
+ {nm:'마사진 스스키노 본점',area:'삿포로 스스키노',star:4.9,rev:2375,vids:[{id:'dv6Uujbw7fE',l:'▶ 2.4천회 리뷰'},{id:'1IbHX_l9PrY',l:'▶ 공식 소개'}],hook:['평점 4.9 압도','예약 전쟁'],why:'리뷰 2,375개에 평점 4.9 — 삿포로 징기스칸 구글맵 최상위. 예약 밀착 다큐가 나올 정도.',pid:'ChIJBeL24AcpC18RTUAVBWUl7Vw',q:'Masajin Susukino Sapporo'},
+ {nm:'오쿠시바쇼텐',area:'삿포로 오도리',star:4.8,rev:6145,vids:[{id:'G2VbCpO6wa8',l:'▶ 3분 요약'}],hook:['새우 육수','평점 4.8'],why:'새우 수프카레의 최강자. 리뷰 6천 개에 4.8 — "랍스터 비스크 같다"는 평이 반복된다. 월요일 휴무.',pid:'ChIJnUOLzQopC18RitHhcPaaOD8',q:'Okushiba Shoten Sapporo'},
+ {nm:'다루마 본점',area:'삿포로 스스키노',star:4.0,rev:null,stTxt:'★4.0 · 1954년',vids:[{id:'XpDmuCdP2jg',l:'▶ 11.6만회 먹방'},{id:'f_pGmBuhi5s',l:'▶ 단독 리뷰'}],hook:['징기스칸 원조격','새벽 5시'],why:'카운터 10석 숯불 돔. 관광객 브이로그마다 등장하는 원조 — 웨이팅 1시간이 디폴트인 것까지 콘텐츠.',q:'Daruma Jingisukan Honten Sapporo'},
+ {nm:'마츠오 징기스칸 삿포로역앞점',area:'삿포로역',star:4.1,rev:1278,vids:[{id:'hXCuhMXwFaQ',l:'▶ 6.8만회 먹방'}],hook:['양념 징기스칸 명가'],why:'"홋카이도 징기스칸의 절대왕자" 타이틀로 6.8만회. 재운 양고기라 양 입문자 실패 없음.',pid:'ChIJx49AJZ4pC18Rb3GBj1k8cpk',q:'Matsuo Jingisukan Sapporo Ekimae'},
+ {nm:'우미하치쿄',area:'삿포로 스스키노',star:4.2,rev:1785,vids:[{id:'YM_iZLxFpWQ',l:'▶ 퍼포먼스 직캠'}],hook:['이쿠라 퍼포먼스','예약 필수'],why:'"오이사!" 구호와 함께 이쿠라를 넘치게 붓는 츳코메시 — 릴스·쇼츠에서 가장 많이 도는 삿포로 장면 중 하나.',pid:'ChIJv57FeoQpC18RdEvZOMd7tkQ',q:'Umi Hachikyo Sapporo'},
+ {nm:'이세즈시',area:'오타루',star:4.2,rev:951,vids:[{id:'gGtrDuEaZao',l:'▶ 오마카세 리뷰'}],hook:['미슐랭 1스타','전화 예약제'],why:'미슐랭 홋카이도 1스타(2012). "가성비가 반칙"이라는 오마카세 — 수요일 휴무 주의.',warn:['수요일 휴무'],pid:'ChIJWSYLgq3hCl8R_zAkzC8XrkA',q:'Isezushi Otaru'},
+ {nm:'라멘 신겐',area:'삿포로 스스키노',star:4.1,rev:7381,vids:[{id:'GuazjnEDPEU',l:'▶ 끝판왕 리뷰'},{id:'j0wjSM1A-ig',l:'▶ 성지 방문기'}],hook:['리뷰 7,381개','현지인 줄'],why:'관광객보다 현지인 줄이 더 긴 미소라멘. 리뷰 수로는 삿포로 라멘 최상위권.',pid:'ChIJq6qlKY8pC18RozmCF8HX7Jw',q:'Ramen Shingen Sapporo'},
+ {nm:'타키나미 식당',area:'오타루 삼각시장',star:4.2,rev:3019,vids:[{id:'uWoAIvMzy4k',l:'▶ 와가마마동 리뷰'}],hook:['삼각시장 1등','와가마마동'],why:'원하는 해산물만 골라 담는 "와가마마동"으로 유명한 삼각시장 대표. 평일에도 웨이팅 수 시간.',warn:['오픈런 권장'],pid:'ChIJj79C3KzhCl8RyrFy0-Xccxc',q:'Takinami Shokudo Otaru'},
+ {nm:'마사즈시 본점',area:'오타루',stTxt:'1938년 창업',vids:[{id:'nuYMqsm2TFc',l:'▶ 8.6천회 리뷰'}],hook:["'미스터 초밥왕' 배경"],why:"만화 '미스터 초밥왕'의 배경으로 알려진 오타루 스시의 상징. 한국 관광객 인지도 1위급.",q:'Masazushi Otaru main'},
+ {nm:'스아게+',area:'삿포로 스스키노',star:4.3,rev:5856,vids:[{id:'IlKSKGoAx0Q',l:'▶ 인생맛집 리뷰'}],hook:['파리파리치킨','LINE 원격 웨이팅'],why:'가라쿠와 양대산맥. LINE으로 원격 웨이팅을 걸 수 있어 동선 낭비가 없다.',pid:'ChIJv0HGVIQpC18Rc2m8zsIZwJE',q:'Suage+ Soup Curry Sapporo'},
+ {nm:'카니혼케 스스키노점',area:'삿포로 스스키노',star:4.0,rev:569,vids:[{id:'UCWd_6hh_GA',l:'▶ 코스 리뷰'}],hook:['게 카이세키'],why:'털게·대게 카이세키의 정석. 다다미방에서 조용히 게에 집중하는 코스 — 화려함보단 클래식.',pid:'ChIJ5_iKcYYpC18RoxdO_NYOpBw',q:'Sapporo Kani Honke Susukino'}
+]},
+{key:'cafe',name:'카페·디저트',items:[
+ {nm:'르타오 본점',area:'오타루 사카이마치',star:4.3,rev:3714,vids:[{id:'wgmG_y1X-l8',l:'▶ 본점 브이로그'}],hook:['더블 프로마주','오타루 랜드마크'],why:'"오타루=르타오 치즈케이크" 공식을 만든 곳. 본점 한정 생 더블 프로마주와 전망탑이 시그니처.',pid:'ChIJA__BjVrgCl8R_mYZYGfWn3I',q:'LeTAO Main Store Otaru'},
+ {nm:'파르페테리아 파루',area:'삿포로 스스키노',star:4.2,rev:1198,vids:[{id:'r7eB73YXUI4',l:'▶ 1.4만회 리뷰'},{id:'AsIPgfkrXrk',l:'▶ 시메파르페 직캠'}],hook:['시메파르페 원조격','새벽 2시'],why:'삿포로 밤문화 "시메파르페" 붐의 불을 붙인 곳. 술 마신 뒤 파르페로 하루를 닫는다.',pid:'ChIJ02KmG4QpC18RGdiqVSNFRWY',q:'Parfaiteria Pal Sapporo'},
+ {nm:'롯카테이 삿포로본점',area:'삿포로역',star:4.3,rev:4207,vids:[{id:'1lv7sGmWh4Q',l:'▶ 6.1천회 투어'},{id:'6jMAyNd86qs',l:'▶ 2.6만회 디저트 리뷰'}],hook:['마루세이 아이스샌드'],why:'버터샌드의 그 롯카테이. 본점 2층 카페에서만 먹는 마루세이 아이스샌드가 SNS 단골 컷.',pid:'ChIJN5rQlZ8pC18RHrY67ROV2mo',q:'Rokkatei Sapporo Main Store'},
+ {nm:'기타카로 삿포로본관',area:'삿포로 오도리',star:4.2,rev:2489,vids:[{id:'6jMAyNd86qs',l:'▶ 2.6만회 디저트 리뷰'}],hook:['안도 다다오 건축','300엔 슈크림'],why:'옛 도서관을 안도 다다오가 리노베이션한 공간. 건물 보러 갔다가 슈크림에 반해서 나온다.',pid:'ChIJq6qePZwpC18RtS5FF_v5uMA',q:'Kitakaro Sapporo Honkan'}
+]},
+{key:'act',name:'액티비티',items:[
+ {nm:'시코쓰코 클리어 카누',area:'시코쓰코 (차 1h10m)',star:4.9,rev:395,vids:[{id:'FusRVxUvu4w',l:'▶ 16.1만회 그 장면'}],hook:['릴스 단골','수질 일본 1위','평점 4.9'],why:'카누가 공중에 뜬 것처럼 찍히는 그 릴스의 원본. 수질 11년 연속 일본 1위 호수라 가능한 장면.',warn:['강풍 시 취소'],q:'Kanoa canoe Lake Shikotsu'},
+ {nm:'닛카 요이치 증류소',area:'요이치 (오타루서 20분)',star:4.5,rev:4188,vids:[{id:'_ZuJjmGoQaQ',l:'▶ 4.8만회 투어 풀영상'}],hook:['무료+시음','석탄 직화'],why:'세계에 몇 안 남은 석탄 직화 증류를 직관하고 시음까지 무료. 위스키파에겐 성지 그 자체.',warn:['예약 필수 · 선착순'],q:'Nikka Whisky Yoichi Distillery'},
+ {nm:'모이와야마 로프웨이 야경',area:'삿포로',star:4.4,rev:2803,vids:[{id:'SSavMT71iPI',l:'▶ 꿀팁 영상'},{id:'9jphnNk-zEc',l:'▶ 6.1만회 야경 정리'}],hook:['일본 신3대 야경'],why:'삿포로 야경의 대표컷은 전부 여기서 나온다. 흐린 날은 환불이 없으니 하늘 보고 결정.',pid:'ChIJG4fqNwYqC18Rd5EvgpNdRQ8',q:'Mount Moiwa Ropeway'},
+ {nm:'삿포로 맥주박물관',area:'삿포로 히가시',star:4.3,rev:18001,vids:[{id:'OcgSTJYkRx8',l:'▶ 6.3만회 투어'},{id:'XmyxUdHhXuU',l:'▶ 6천회 방문기'}],hook:['리뷰 1.8만','무료 입장'],why:'붉은 벽돌 그 건물. 리뷰 1만 8천 개 — 삿포로에서 리뷰가 가장 많은 실내 스팟 중 하나.',pid:'ChIJ0fYsL4QpC18Ry-fF7_rGYBM',q:'Sapporo Beer Museum'},
+ {nm:'마루코마 온천 노천탕',area:'시코쓰코 호숫가',star:4.2,rev:2880,vids:[{id:'-lUuBQMYLrc',l:'▶ 7.4만회 비탕 탐방'},{id:'6vh4GVGOYNk',l:'▶ 2.4만회 리뷰'}],hook:['창업 100년 비탕','호수와 수면 연결'],why:'일본비탕회 소속, 호수 수면과 이어지는 천연 노천탕. 온천 유튜버들 사이에서 "오쿠삿포로의 비탕".',pid:'ChIJuXyDHXU6dV8RYRYpdyli3pk',q:'Marukoma Onsen'},
+ {nm:'조잔케이 온천 (당일치기)',area:'삿포로 미나미 (차 40분)',star:4.0,rev:1435,vids:[{id:'4k04kthWLFQ',l:'▶ 당일치기 브이로그'},{id:'xvnIn8INlME',l:'▶ 갓파라이너 정보'}],hook:['입욕 980엔','계곡 노천'],why:'삿포로에서 가장 가까운 온천향. 유노하나 조잔케이덴 노천탕이 현지인 가성비 픽.',pid:'ChIJcdtAnRnSCl8RODJgJgMX52s',q:'Yunohana Jozankei'},
+ {nm:'다나카주조 킷코구라',area:'오타루',star:4.1,rev:1197,vids:[{id:'Ot1yTxAP4_c',l:'▶ 양조장 견학'}],hook:['무료 견학+시음','예약 불필요'],why:'오타루 최고(最古) 현역 사케 양조장. 조용히 숨어있는 술꾼용 코스 — 아는 사람만 간다.',pid:'ChIJK3S4ul3gCl8RqOD0wRgNyyM',q:'Tanaka Sake Brewery Kikkogura Otaru'}
+]},
+{key:'spot',name:'관광명소',items:[
+ {nm:'오타루 운하',area:'오타루',star:4.4,rev:6715,vids:[{id:'gY76RIrFgpQ',l:'▶ 17.7만회 가이드'},{id:'kHdP7ITxY_8',l:'▶ 6.1만회 당일치기'}],hook:['오타루의 얼굴'],why:'홋카이도 사진 검색하면 나오는 그 컷. 석조 창고와 수면 반영 — 해질녘이 피크다.',pid:'ChIJ0UxVV2ThCl8RIZdpda0H7gQ',q:'Otaru Canal'},
+ {nm:'시로이코이비토 파크',area:'삿포로 니시',star:4.2,rev:24449,vids:[{id:'MgLILREv0co',l:'▶ 공장 투어'},{id:'dKHoOE7vHoY',l:'▶ 포토존 브이로그'}],hook:['리뷰 2.4만 최다','포토존 폭주'],why:'이번 조사에서 리뷰 수 전체 1위(24,449개). 유럽풍 정원 전체가 포토존이라 "인스타그래머블" 리뷰가 반복된다.',pid:'ChIJU8vHZBIoC18RkQEK1Lg8HsI',q:'Shiroi Koibito Park Sapporo'},
+ {nm:'오타루 오르골당 · 증기시계',area:'오타루 사카이마치',star:4.2,rev:13472,vids:[{id:'KwrB2v_V4FA',l:'🎬 쇼츠 · 증기시계'},{id:'pUdex_brzh8',l:'▶ 정각 연주 직캠'}],hook:['정각 증기 연주','리뷰 1.3만'],why:'매시 정각 증기를 뿜으며 연주하는 시계 — 쇼츠 단골 15초 컷. 오르골당은 선물 쇼핑 코스로 이어진다.',pid:'ChIJB2IMXFrgCl8Rx-WS9YJOmbQ',q:'Otaru Music Box Museum'},
+ {nm:'삿포로 TV타워',area:'오도리 공원',star:4.1,rev:16922,vids:[{id:'zI2ute08dc4',l:'▶ 전망대 3곳 비교'},{id:'9jphnNk-zEc',l:'▶ 6.1만회 야경 정리'}],hook:['리뷰 1.7만','오도리 뷰'],why:'오도리 공원을 일직선으로 내려다보는 컷의 출처. 야경 시간대에 가야 본전을 뽑는다.',pid:'ChIJjWSHX50pC18RMSAiw3gaBOI',q:'Sapporo TV Tower'},
+ {nm:'니조시장',area:'삿포로 주오',star:3.8,rev:13324,vids:[{id:'8RpHl2OWYss',l:'▶ 5.3만회 시장 투어'},{id:'i4VJCtkjGi4',l:'▶ 카이센동 맛집'}],hook:['100년 시장','아침 카이센동'],why:'아침 카이센동·대게 직화의 성지 — 다만 평점 3.8, "관광지 물가" 리뷰가 많아 기대치 조절 필요.',warn:['호불호·물가 주의'],pid:'ChIJCb2qW4IpC18R93EsGNFraJI',q:'Nijo Market Sapporo'}
+]},
+{key:'stay',name:'숙소',items:[
+ {nm:'베셀 캄파나 스스키노',area:'스스키노 도보 4분',star:4.5,rev:2168,vids:[{id:'z3T1B1NdZlc',l:'▶ 1.6만회 룸투어'}],hook:['이쿠라 무제한 조식','대욕장+사우나'],why:'"조식으로 카이센동이 나오는 대혜자 숙소"로 룸투어가 도는 곳. 평점 4.5로 3곳 중 최고.',pid:'ChIJcXx_4_QpC18RHO3qFPXs9OQ',q:'Vessel Hotel Campana Susukino'},
+ {nm:'도미인 프리미엄 삿포로',area:'다누키코지',star:4.3,rev:2081,vids:[{id:'oxgq3A4qhGQ',l:'▶ 5.4천회 투숙기'}],hook:['요나키소바 무료','사우나·냉탕'],why:'"밤 9시 무료 라멘"과 "미친 냉탕"으로 유튜브 투숙기가 끊이지 않는 가성비 스테디셀러.',pid:'ChIJOxJuI4UpC18RW_F7f8os0oY',q:'Dormy Inn Premium Sapporo'},
+ {nm:'온센료칸 유엔 삿포로',area:'오도리 북서',star:4.3,rev:919,vids:[{id:'B_iJjEW5pg4',l:'▶ 2.5만회 리뷰'}],hook:['모던 료칸','최상층 온천'],why:'"삿포로에서 료칸 무드" 콘셉트로 2.5만회 리뷰 영상. 스스키노에서 멀다는 것만 감안.',warn:['스스키노 도보 15분+'],pid:'ChIJD1Sz3A4pC18RKbRbaBMYLXA',q:'Onsen Ryokan Yuen Sapporo'}
+]}];
+
+const TIERS=[
+ {t:1,e:'🔥',s:'꼭 넣어줘',long:'꼭 넣어줘'},
+ {t:2,e:'👍',s:'웬만하면',long:'웬만하면 가보자'},
+ {t:3,e:'📍',s:'근처면',long:'주위에 있으면 들르자'},
+ {t:4,e:'🤔',s:'글쎄',long:'갈지 말지 모르겠어'}];
+const sel=new Map(); // id -> tier
+const mapUrl=it=>{let u='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(it.q||it.nm);if(it.pid)u+='&query_place_id='+it.pid;return u};
+function links(it,cat){
+  const enc=encodeURIComponent;
+  let h=`<a href="https://youtu.be/${it.vids[0].id}" target="_blank" rel="noopener">▶ 영상</a>`;
+  h+=`<a href="${mapUrl(it)}" target="_blank" rel="noopener">📍 지도</a>`;
+  h+=`<a href="https://search.naver.com/search.naver?ssc=tab.blog.all&query=${enc(it.nm+' 후기')}" target="_blank" rel="noopener">✍ 블로그</a>`;
+  h+=`<a href="https://www.youtube.com/results?search_query=${enc(it.nm)}&sp=EgIYAw%3D%3D" target="_blank" rel="noopener">🎬 쇼츠</a>`;
+  if(cat==='stay') h+=`<a href="https://www.agoda.com/ko-kr/search?q=${enc(it.q||it.nm)}" target="_blank" rel="noopener">🏨 아고다</a>`;
+  if(cat==='act') h+=`<a href="https://www.klook.com/ko/search/result/?query=${enc(it.nm)}" target="_blank" rel="noopener">🎫 클룩</a>`;
+  return h;
+}
+function chips(it){
+  let h='';
+  if(it.vids[0]) h+=`<span class="chip yt">${it.vids[0].l.replace('▶ ','▶')}</span>`;
+  if(it.stTxt) h+=`<span class="chip gm">${it.stTxt}</span>`;
+  else if(it.star) h+=`<span class="chip gm">★${it.star.toFixed(1)} · 리뷰 ${it.rev.toLocaleString()}</span>`;
+  (it.hook||[]).forEach(t=>h+=`<span class="chip hook">${t}</span>`);
+  (it.warn||[]).forEach(t=>h+=`<span class="chip warn">⚠ ${t}</span>`);
+  return h;
+}
+function card(it,rank,cat){
+  const imgs=it.vids.map(v=>`<img data-th="${v.id}" alt="${it.nm}" loading="lazy">`).join('');
+  const dots=it.vids.length>1?`<span class="cdots">${it.vids.map((_,i)=>`<i${i===0?' class="on"':''}></i>`).join('')}</span>`:'';
+  return `<div class="rc" data-id="${cat}:${it.nm}">
+    <div class="car">
+      <div class="imgs">${imgs}</div>
+      <span class="rank"><em>HOT</em>${rank}위</span>
+      <span class="vc">${it.vids[0].l}</span>
+      ${dots}
+      <span class="tbadge"></span>
+    </div>
+    <div class="bd">
+      <div class="nm"><b>${it.nm}</b><span class="area">${it.area}</span></div>
+      <div class="chips">${chips(it)}</div>
+      <div class="why">${it.why}</div>
+      <div class="lk">${links(it,cat)}</div>
+      <div class="tiers">${TIERS.map(x=>`<button data-t="${x.t}"><em>${x.e}</em>${x.s}</button>`).join('')}</div>
+    </div>
+  </div>`;
+}
+const tabsEl=document.getElementById('tabs'),panesEl=document.getElementById('panes');
+CATS.forEach((c,i)=>{
+  tabsEl.insertAdjacentHTML('beforeend',`<button data-i="${i}"${i===0?' class="on"':''}>${c.name}<small>${c.items.length}</small></button>`);
+  panesEl.insertAdjacentHTML('beforeend',`<section class="pane${i===0?' on':''}">${c.items.map((it,j)=>card(it,j+1,c.key)).join('')}</section>`);
+});
+document.querySelectorAll('img[data-th]').forEach(im=>{const b=THUMBS[im.dataset.th];if(b)im.src='data:image/jpeg;base64,'+b;});
+tabsEl.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
+  tabsEl.querySelectorAll('button').forEach((x,j)=>x.classList.toggle('on',j===i));
+  document.querySelectorAll('.pane').forEach((p,j)=>p.classList.toggle('on',j===i));
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+// carousel dots
+document.querySelectorAll('.rc .imgs').forEach(row=>{
+  row.addEventListener('scroll',()=>{
+    const i=Math.round(row.scrollLeft/row.clientWidth);
+    const dots=row.parentElement.querySelectorAll('.cdots i');
+    dots.forEach((d,j)=>d.classList.toggle('on',j===i));
+  },{passive:true});
+});
+// tier select
+panesEl.addEventListener('click',e=>{
+  const b=e.target.closest('.tiers button');if(!b)return;
+  const rc=b.closest('.rc'),id=rc.dataset.id,tier=+b.dataset.t;
+  const already=sel.get(id)===tier;
+  rc.querySelectorAll('.tiers button').forEach(x=>x.classList.remove('on'));
+  if(already){sel.delete(id);rc.removeAttribute('data-tier');rc.querySelector('.tbadge').textContent='';}
+  else{sel.set(id,tier);b.classList.add('on');rc.dataset.tier=tier;
+    const ti=TIERS.find(x=>x.t===tier);rc.querySelector('.tbadge').textContent=ti.e+' '+ti.s;}
+  renderBar();
+});
+function renderBar(){
+  const n=[1,2,3,4].map(t=>[...sel.values()].filter(v=>v===t).length);
+  document.getElementById('favN').innerHTML=sel.size?`🔥${n[0]} · 👍${n[1]} · 📍${n[2]} · 🤔${n[3]}`:'0';
+  document.getElementById('favHint').textContent=sel.size?'':' — 카드에서 우선순위를 골라보세요';
+}
+document.getElementById('copyFav').addEventListener('click',()=>{
+  if(!sel.size){alert('아직 고른 곳이 없어요');return}
+  let txt='🗺 삿포로·오타루 우선순위 (8/18–21, 3인)\n';
+  TIERS.forEach(ti=>{
+    const list=[...sel.entries()].filter(([,v])=>v===ti.t).map(([id])=>{
+      const [k,nm]=id.split(':');const c=CATS.find(x=>x.key===k);return `${nm}(${c.name})`;});
+    if(list.length)txt+=`\n${ti.e} ${ti.long}\n- `+list.join('\n- ');
+  });
+  txt+='\n\n→ 이 우선순위로 동선·일정 짜줘';
+  navigator.clipboard.writeText(txt).then(()=>{
+    const b=document.getElementById('copyFav');b.textContent='복사 완료!';setTimeout(()=>b.textContent='우선순위 복사',2200);});
+});
+renderBar();
+</script>
+</body>
+</html>

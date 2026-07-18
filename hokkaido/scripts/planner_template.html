@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>홋카이도 플래너 · 8/18–21</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F7FA; --card:#FFF; --ink:#1A2433; --sub:#64748B; --faint:#94A3B8;
+  --line:#E6EAF0; --blue:#1A6DF2; --blue-deep:#1257C8; --blue-soft:#EBF2FE;
+  --star:#F59E0B; --warn:#C2410C; --warn-soft:#FEF1E7; --ok:#16A34A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'IBM Plex Sans KR',sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
+.mono{font-family:'IBM Plex Mono',monospace}
+.wrap{max-width:680px;margin:0 auto;padding:0 0 140px}
+.pad{padding-left:18px;padding-right:18px}
+a{color:inherit;text-decoration:none}
+img{display:block;background:#DDE3EA}
+
+/* hero */
+.hero{padding:26px 18px 14px}
+.hero .k{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;color:var(--blue);font-weight:700}
+.hero h1{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:6px 0 4px}
+.hero p{font-size:13px;color:var(--sub)}
+.herocard{display:flex;gap:12px;align-items:center;margin:14px 18px 4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 2px 10px rgba(26,36,51,.05)}
+.herocard img{width:132px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex-shrink:0}
+.herocard b{display:block;font-size:13px;line-height:1.45;margin-bottom:2px}
+.herocard small{font-size:11.5px;color:var(--sub);line-height:1.5}
+.herocard .vc{font-family:'IBM Plex Mono',monospace;color:var(--blue);font-weight:600}
+
+/* rail */
+.rail{display:flex;gap:6px;position:sticky;top:0;background:linear-gradient(var(--bg) 82%,rgba(245,247,250,0));padding:10px 18px 12px;z-index:20;overflow-x:auto;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail button{flex-shrink:0;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 14px;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--sub);cursor:pointer;white-space:nowrap;transition:.15s}
+.rail button.on{border-color:var(--blue);color:#fff;background:var(--blue)}
+.rail button.done:not(.on){color:var(--blue-deep);border-color:#BBD3FB;background:var(--blue-soft)}
+.rail button.done:not(.on)::after{content:' ✓'}
+
+/* step */
+.step{display:none}
+.step.on{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.dayhead{padding:14px 18px 2px}
+.dayhead .pill{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--ink);border-radius:6px;padding:3px 8px}
+.dayhead h2{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:8px 0 2px}
+.dayhead p{font-size:13px;color:var(--sub)}
+
+/* group + carousel */
+.group{margin:20px 0 4px}
+.group .gh{display:flex;align-items:baseline;gap:8px;padding:0 18px;margin-bottom:10px}
+.group .gh h3{font-size:15px;font-weight:700}
+.group .gh .t{font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;color:var(--blue)}
+.group .gh .opt{font-size:11px;color:var(--faint);margin-left:auto}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 18px 8px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.card{position:relative;flex:0 0 76%;max-width:310px;scroll-snap-align:start;background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;font-family:inherit;text-align:left;padding:0;transition:border-color .15s, box-shadow .15s}
+.card.sel{border-color:var(--blue);box-shadow:0 0 0 2px rgba(26,109,242,.18),0 6px 16px rgba(26,109,242,.12)}
+.card .ph{position:relative}
+.card .ph img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.card .ph .vc{position:absolute;left:8px;bottom:8px;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:#fff;background:rgba(10,16,26,.72);border-radius:6px;padding:3px 7px}
+.card .ph .best{position:absolute;left:8px;top:8px;font-size:10px;font-weight:700;color:#fff;background:var(--blue);border-radius:6px;padding:3px 7px}
+.card .ph .check{position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;background:rgba(10,16,26,.45);border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff}
+.card.sel .ph .check{background:var(--blue);border-color:#fff}
+.card.sel .ph .check::after{content:'✓'}
+.card .bd{padding:11px 13px 12px}
+.card .nm{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.card .nm b{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.card .rate{font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:700;color:var(--star)}
+.card .rate small{color:var(--faint);font-weight:500}
+.card .pr{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;color:var(--blue-deep);margin-top:3px}
+.card .pr small{color:var(--faint);font-weight:500}
+.card .why{font-size:12.5px;color:var(--sub);line-height:1.55;margin-top:5px}
+.card .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.tag{font-size:10.5px;font-weight:600;padding:2.5px 8px;border-radius:99px;background:var(--bg);color:var(--sub)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.card .lk{display:flex;gap:14px;margin-top:10px;border-top:1px solid var(--line);padding-top:9px}
+.card .lk a{font-size:11.5px;font-weight:700;color:var(--blue)}
+.dots{display:flex;gap:5px;justify-content:center;padding:2px 0 4px}
+.dots i{width:5px;height:5px;border-radius:50%;background:#CBD5E1}
+.notice{margin:10px 18px 0;background:var(--warn-soft);border-radius:12px;padding:11px 14px;font-size:12.5px;color:var(--warn);line-height:1.55;display:none}
+.notice.show{display:block}
+.fixedline{margin:6px 18px 0;font-size:12px;color:var(--faint)}
+.fixedline b{color:var(--sub);font-weight:600}
+
+/* summary */
+.sum-block{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 18px 0}
+.sum-block h4{font-size:12px;font-weight:700;color:var(--faint);letter-spacing:.05em;margin-bottom:10px}
+.tl{position:relative;padding-left:16px}
+.tl::before{content:'';position:absolute;left:4px;top:6px;bottom:6px;width:2px;background:var(--line);border-radius:2px}
+.tl .it{position:relative;padding:5px 0 5px 8px;font-size:13px}
+.tl .it::before{content:'';position:absolute;left:-15px;top:12px;width:8px;height:8px;border-radius:50%;background:#CBD5E1}
+.tl .it.pick::before{background:var(--blue)}
+.tl .it .tm{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:var(--faint);margin-right:7px}
+.tl .it.pick b{color:var(--blue-deep)}
+.tl .dayt{font-size:12px;font-weight:700;margin:10px 0 2px;color:var(--ink)}
+.sum-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px dashed var(--line);font-size:13.5px}
+.sum-row:first-of-type{border-top:none;padding-top:0}
+.sum-row .l small{display:block;color:var(--faint);font-size:11px}
+.sum-row .v{font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;white-space:nowrap}
+.sum-row.total{border-top:1.5px solid var(--ink);margin-top:6px;padding-top:10px}
+.sum-row.total .l,.sum-row.total .v{font-weight:700;font-size:15px}
+.deadline{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px dashed var(--line);font-size:13px}
+.deadline:first-of-type{border-top:none;padding-top:0}
+.deadline .d{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;color:var(--warn);white-space:nowrap}
+.deadline .d.now{color:#DC2626}
+.btn{display:block;width:calc(100% - 36px);margin:14px 18px 0;border:none;border-radius:14px;padding:14px;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff}
+.btn.ghost{background:var(--card);color:var(--blue-deep);border:1px solid var(--line);margin-top:8px}
+footer{font-size:11px;color:var(--faint);line-height:1.7;padding:20px 18px 0}
+
+/* budget bar */
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:30}
+.bar .in{max-width:680px;margin:0 auto;padding:11px 18px calc(11px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px}
+.bar .label{font-size:11px;color:var(--sub);line-height:1.3}
+.bar .amt{font-family:'IBM Plex Mono',monospace;font-size:17px;font-weight:700;letter-spacing:-.02em}
+.bar .amt em{font-style:normal;font-size:11px;color:var(--faint);font-weight:500}
+.bar .next{margin-left:auto;border:none;border-radius:12px;padding:11px 20px;font-family:inherit;font-size:13.5px;font-weight:700;background:var(--blue);color:#fff;cursor:pointer}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <div class="k">HOKKAIDO · 2026.08.18 TUE – 08.21 FRI · 3인 · 렌터카</div>
+  <h1>홋카이도 3박4일<br>카드 넘겨보고, 탭해서 고르세요</h1>
+  <p>슬롯마다 검증된 후보 3개 — 고를 때마다 아래 예산이 계산되고, 마지막에 일정 미리보기가 나옵니다.</p>
+</div>
+<a class="herocard" href="https://youtu.be/Of3Tpgc-xhk" target="_blank" rel="noopener">
+  <img data-th="Of3Tpgc-xhk" alt="">
+  <span><b>출발 전 이거 하나 — "3박4일 삿포로, 찐맛집만 푼다"</b><small><span class="vc">▶ 31.7만회</span> · 이 일정과 동선이 상당 부분 겹치는 대표 브이로그</small></span>
+</a>
+
+<nav class="rail" id="rail"></nav>
+
+<div id="steps"></div>
+
+<footer>
+평점(★)·리뷰 수는 구글맵, 조회수는 유튜브 실데이터(2026.07 조사 시점). 썸네일은 파일에 내장되어 오프라인·카톡에서도 표시됩니다. 환율 100엔≈915원. 항공·호텔·렌터카·카누는 예약 시점 실시간 가격이 최종. 렌터카 일정이므로 저녁 음주 전에는 항상 호텔 주차가 선행됩니다.
+</footer>
+</div>
+
+<div class="bar">
+  <div class="in">
+    <div>
+      <div class="label">1인 예상 합계 <span id="barNote"></span></div>
+      <div class="amt" id="barAmt">—</div>
+    </div>
+    <button class="next" id="nextBtn">다음</button>
+  </div>
+</div>
+
+<script>
+const THUMBS = __THUMBS__;
+// ---------------- data ----------------
+const G = {
+hotel:{t:'숙소 (택 1)',time:'3박 고정',items:[
+ {id:'vessel',nm:'베셀 캄파나 스스키노',star:4.5,rev:2168,min:27,max:37,prN:'3박 1/3 분담',best:1,vid:'z3T1B1NdZlc',vc:'▶ 1.6만회 룸투어',
+  why:'대욕장+사우나, 이쿠라·게살 무제한 조식, 주차 넉넉. 스스키노 도보 4분 — "주차→걸어서 술→대욕장" 루틴의 완성형.',
+  tags:['조식 카이센동','주차 1.4만/일','도보 4분'],pid:'ChIJcXx_4_QpC18RHO3qFPXs9OQ',q:'Vessel Hotel Campana Susukino'},
+ {id:'dormy',nm:'도미인 프리미엄 삿포로',star:4.3,rev:2081,min:null,max:null,prN:'아고다 실시간',vid:'oxgq3A4qhGQ',vc:'▶ 5.4천회 투숙기',
+  why:'천연온천 대욕장에 "미친 사우나·냉탕" 리뷰 다수. 밤엔 요나키소바 무료. 다누키코지 한복판. 시설 노후 리뷰 있음.',
+  tags:['사우나 강함','밤 라멘 무료','주차 선착순'],pid:'ChIJOxJuI4UpC18RW_F7f8os0oY',q:'Dormy Inn Premium Sapporo'},
+ {id:'yuen',nm:'온센료칸 유엔 삿포로',star:4.3,rev:919,min:null,max:null,prN:'아고다 실시간',vid:'B_iJjEW5pg4',vc:'▶ 2.5만회 리뷰',
+  why:'모던 료칸 감성 + 온천, 조식 호평. 단 스스키노까지 도보 15분+라 밤 도보 루틴엔 마이너스.',
+  tags:['료칸 감성','⚠ 스스키노 멂'],pid:'ChIJD1Sz3A4pC18RKbRbaBMYLXA',q:'Onsen Ryokan Yuen Sapporo'}]},
+d1dinner:{t:'수프카레 (택 1)',time:'20:30',items:[
+ {id:'garaku',nm:'가라쿠 본점',star:4.3,rev:5243,min:1.4,max:1.8,best:1,vid:'6CT5XCZ4H10',vc:'▶ 158만회 먹방',
+  why:'삿포로 수프카레 웨이팅 1티어, 158만회 먹방의 그 집. 도착일 부담 없는 첫 끼.',
+  tags:['SNS 1티어','웨이팅 김'],pid:'ChIJQ21rhoMpC18RmzhfndITzug',q:'Soup Curry GARAKU Sapporo'},
+ {id:'suage',nm:'스아게+',star:4.3,rev:5856,min:1.4,max:1.8,vid:'IlKSKGoAx0Q',vc:'▶ 4.4천회 리뷰',
+  why:'파리파리치킨의 그 집. LINE 원격 웨이팅 지원 — 호텔에서 줄 걸어두고 걸어가면 됨.',
+  tags:['원격 웨이팅','파리파리치킨'],pid:'ChIJv0HGVIQpC18Rc2m8zsIZwJE',q:'Suage+ Soup Curry Sapporo'},
+ {id:'okushiba',nm:'오쿠시바쇼텐',star:4.8,rev:6145,min:1.5,max:2.0,vid:'G2VbCpO6wa8',vc:'▶ 838회 리뷰',
+  why:'새우 육수 수프카레의 최강자 — 평점 4.8에 리뷰 6천 개. 랍스터 비스크 같은 국물이라는 평.',
+  tags:['평점 4.8','새우 육수','화 정상영업'],pid:'ChIJnUOLzQopC18RitHhcPaaOD8',q:'Okushiba Shoten Sapporo'}]},
+d2lunch:{t:'오타루 점심 (택 1)',time:'11:40',items:[
+ {id:'masazushi',nm:'마사즈시 본점',stTxt:'1938년 창업',min:3.7,max:5.5,best:1,vid:'nuYMqsm2TFc',vc:'▶ 8.6천회 리뷰',
+  why:"'미스터 초밥왕' 배경으로 유명한 오타루 스시의 상징. 수요일 정상 영업이라 동선 그대로.",
+  tags:['초밥왕 그 집','예약 가능'],q:'Masazushi Otaru main'},
+ {id:'isezushi',nm:'이세즈시',star:4.2,rev:951,min:5.5,max:9.0,vid:'gGtrDuEaZao',vc:'▶ 928회 오마카세',
+  why:'미슐랭 홋카이도 1스타(2012). 오마카세 기준 오타루 최고 평가 — 단 수요일 휴무라 날짜 스왑 필요.',
+  tags:['미슐랭 1스타','⚠ 수요일 휴무','전화 예약'],warn:1,pid:'ChIJWSYLgq3hCl8R_zAkzC8XrkA',q:'Isezushi Otaru'},
+ {id:'takinami',nm:'타키나미 식당 (삼각시장)',star:4.2,rev:3019,min:2.7,max:4.6,vid:'uWoAIvMzy4k',vc:'▶ 2.4천회 리뷰',
+  why:'삼각시장 1등 카이센동 — 원하는 해산물만 골라 담는 "와가마마동". 웨이팅 길어 오픈런 권장.',
+  tags:['카이센동','웨이팅 김','수 정상영업'],pid:'ChIJj79C3KzhCl8RyrFy0-Xccxc',q:'Takinami Shokudo Otaru'}]},
+d2course:{t:'낮 코스 — 술의 성지 (택 1)',time:'14:00',items:[
+ {id:'nikka',nm:'닛카 요이치 증류소 투어',star:4.5,rev:4188,min:0,max:0,prN:'무료',best:1,vid:'_ZuJjmGoQaQ',vc:'▶ 4.8만회 풀영상',
+  why:'세계에 몇 안 남은 석탄 직화 증류를 직관, 시음까지 전부 무료. 예약 7/21(화) 09:15 JST 오픈 — D-3, 알람 필수.',
+  tags:['무료+시음','예약 필수','오타루서 차 20분'],q:'Nikka Whisky Yoichi Distillery'},
+ {id:'tanaka',nm:'다나카주조 킷코구라',star:4.1,rev:1197,min:0,max:0,prN:'무료',vid:'Ot1yTxAP4_c',vc:'▶ 660회 견학',
+  why:'오타루에서 가장 오래된 현역 사케 양조장. 견학·시음 무료에 예약도 불필요 — 닛카 예약 실패 시 최고의 보험.',
+  tags:['무료+시음','예약 불필요','오타루 시내'],pid:'ChIJK3S4ul3gCl8RqOD0wRgNyyM',q:'Tanaka Sake Brewery Kikkogura Otaru'},
+ {id:'beer',nm:'삿포로 맥주박물관',star:4.3,rev:18001,min:0.9,max:1.9,vid:'OcgSTJYkRx8',vc:'▶ 6.3만회 투어',
+  why:'붉은 벽돌에서 역사 보고 시음. 오타루를 반나절로 줄이고 일찍 시내 복귀하는 저운전 코스.',
+  tags:['예약 불필요','운전 최소'],pid:'ChIJ0fYsL4QpC18Ry-fF7_rGYBM',q:'Sapporo Beer Museum'}]},
+d2dinner:{t:'징기스칸 (택 1)',time:'19:30 · 주차 후 도보',items:[
+ {id:'daruma',nm:'다루마 본점',stTxt:'★4.0 · 1954년',min:3.7,max:3.7,best:1,vid:'XpDmuCdP2jg',vc:'▶ 11.6만회 먹방',
+  why:'카운터 10석 숯불 돔, 삿포로 징기스칸의 원조격. 웨이팅 1시간 디폴트, 새벽 5시까지 — 늦게 가는 게 요령.',
+  tags:['원조','새벽 5시까지','웨이팅 김'],q:'Daruma Jingisukan Honten Sapporo'},
+ {id:'masajin',nm:'마사진 스스키노 본점',star:4.9,rev:2375,min:3.0,max:4.5,vid:'dv6Uujbw7fE',vc:'▶ 2.4천회 리뷰',
+  why:'평점 4.9 — 삿포로 징기스칸 리뷰 최상위. 숯불에 부위별 주문, 예약 밀착 다큐가 나올 정도의 예약 전쟁.',
+  tags:['평점 4.9','숯불·부위별','예약 권장'],pid:'ChIJBeL24AcpC18RTUAVBWUl7Vw',q:'Masajin Susukino Sapporo'},
+ {id:'matsuo',nm:'마츠오 징기스칸 삿포로역앞점',star:4.1,rev:1278,min:2.7,max:4.5,vid:'hXCuhMXwFaQ',vc:'▶ 6.8만회 먹방',
+  why:'양념 징기스칸의 명가(1956 창업 체인). 재워둔 양고기라 양 입문자도 실패 없음, 자리도 여유.',
+  tags:['양념 스타일','웨이팅 짧음'],pid:'ChIJx49AJZ4pC18Rb3GBj1k8cpk',q:'Matsuo Jingisukan Sapporo Ekimae'}]},
+d3day:{t:'낮 코스 — 물 (택 1)',time:'13:00',items:[
+ {id:'canoe',nm:'시코쓰코 카노아 카누 90분',star:4.9,rev:395,min:6.0,max:7.5,prN:'예약가+협력금',best:1,vid:'FusRVxUvu4w',vc:'▶ 16.1만회 그 장면',
+  why:'수질 11년 연속 일본 1위 — 카누가 공중에 뜬 것처럼 찍히는 그 릴스. 가이드 동승·사진 포함, 체력 부담 없음. 강풍 시 취소.',
+  tags:['평점 4.9','예약 필수','릴스 단골'],q:'Kanoa canoe Lake Shikotsu'},
+ {id:'jozankei',nm:'조잔케이 온천 당일치기',star:4.0,rev:1435,min:0.9,max:1.4,vid:'4k04kthWLFQ',vc:'▶ 4.1천회 브이로그',
+  why:'편도 40분, 유노하나 조잔케이덴 노천탕. 계곡 뷰 노천 + 식당까지 — 날씨 리스크 제로, 걷기도 제로.',
+  tags:['날씨 무관','입욕 980엔'],pid:'ChIJcdtAnRnSCl8RODJgJgMX52s',q:'Yunohana Jozankei'},
+ {id:'marukoma',nm:'마루코마 온천 노천탕',star:4.2,rev:2880,min:0.9,max:1.4,vid:'-lUuBQMYLrc',vc:'▶ 7.4만회 탐방',
+  why:'창업 100년, 시코쓰코 호숫가 비탕(秘湯) — 호수와 수면이 이어지는 천연 노천탕. 접수시간 짧아 당일 확인 필수.',
+  tags:['호숫가 비탕','일본비탕회 소속'],pid:'ChIJuXyDHXU6dV8RYRYpdyli3pk',q:'Marukoma Onsen'}]},
+d3dinner:{t:'해산물 저녁 (택 1)',time:'19:30 · 주차 후 도보',items:[
+ {id:'hachikyo',nm:'우미하치쿄',star:4.2,rev:1785,min:3.7,max:5.5,best:1,vid:'YM_iZLxFpWQ',vc:'▶ 퍼포먼스 직캠',
+  why:'"오이사! 오이사!" 구호와 함께 이쿠라를 넘치게 붓는 츳코메시 퍼포먼스. 예약 필수.',
+  tags:['이쿠라 퍼포먼스','예약 필수'],pid:'ChIJv57FeoQpC18RdEvZOMd7tkQ',q:'Umi Hachikyo Sapporo'},
+ {id:'utari',nm:'우타리 (화로구이)',star:4.7,rev:1637,min:4.5,max:6.4,vid:'ngfpK3zG2-U',vc:'▶ 122만회 밀착',
+  why:'1954년 개업 화롯가 노포 — 숯불 앞 10여 석, 시간이 멈춘 실내. 122만회 밀착 다큐의 그 집. 홋케·조개가 시그니처.',
+  tags:['평점 4.7','노포 감성','목 정상영업'],pid:'ChIJqd783YUpC18RmkVjX3qjO88',q:'Utari robata Sapporo'},
+ {id:'kani',nm:'카니혼케 스스키노점',star:4.0,rev:569,min:6.4,max:11,vid:'UCWd_6hh_GA',vc:'▶ 1천회 코스 리뷰',
+  why:'털게·대게 카이세키 정석 코스. 시끌한 이자카야 대신 다다미방에서 조용히 게에 집중.',
+  tags:['게 코스','좌식 룸'],pid:'ChIJ5_iKcYYpC18RoxdO_NYOpBw',q:'Sapporo Kani Honke Susukino'}]},
+d3night:{t:'밤 옵션 (복수 선택)',time:'21:30~',multi:1,items:[
+ {id:'moiwa',nm:'모이와야마 로프웨이 야경',star:4.4,rev:2803,min:1.9,max:1.9,prN:'왕복 2,100엔',vid:'SSavMT71iPI',vc:'▶ 꿀팁 영상',
+  why:'일본 신3대 야경. 저녁 식사 전후로 끼우기 좋고, 흐리면 과감히 스킵 (환불 없음).',
+  tags:['야경','날씨 확인'],pid:'ChIJG4fqNwYqC18Rd5EvgpNdRQ8',q:'Mount Moiwa Ropeway'},
+ {id:'parfait',nm:'파르페테리아 파루 — 시메파르페',star:4.2,rev:1198,min:1.6,max:2.3,vid:'r7eB73YXUI4',vc:'▶ 1.4만회 리뷰',
+  why:'삿포로 밤 문화 "시메파르페" 붐의 원조격. 술 마신 뒤 마지막을 파르페로 닫는다 — 새벽 2시까지.',
+  tags:['시메파르페 원조격','금 새벽 2시'],pid:'ChIJ02KmG4QpC18RGdiqVSNFRWY',q:'Parfaiteria Pal Sapporo'}]},
+d4ramen:{t:'마지막 라멘 (택 1)',time:'12:00',items:[
+ {id:'dojo',nm:'신치토세공항 라멘 도조',stTxt:'공항 3F',min:1.4,max:2.0,best:1,vid:'TPIrNOL6EP0',vc:'▶ 4만회 전점 소개',
+  why:'홋카이도 라멘 명가 10곳이 한 골목. 렌터카 반납 후 이동 제로 — 동선상 정답.',
+  tags:['동선 제로','10곳 중 선택'],q:'Ramen Dojo New Chitose Airport'},
+ {id:'sumire',nm:'스미레 스스키노점',star:3.9,rev:3532,min:1.4,max:2.0,vid:'6x3iYUlTC0Y',vc:'▶ 56.7만회 먹방',
+  why:'삿포로 미소라멘의 교과서. 마지막 날 대신 Day 3 밤 시메 라멘으로 당겨 먹는 것도 방법.',
+  tags:['미소라멘 원조격','새벽까지'],pid:'ChIJ7eJAZIQpC18Rzy6RhCEmr4c',q:'Sumire Susukino Sapporo'},
+ {id:'shingen',nm:'라멘 신겐 미나미6조점',star:4.1,rev:7381,min:1.4,max:2.0,vid:'GuazjnEDPEU',vc:'▶ 3.3천회 리뷰',
+  why:'리뷰 7,381개 — 현지인 줄이 더 긴 미소라멘. 스스키노라 밤 시메로도, 마지막 날 아침으로도 가능.',
+  tags:['리뷰 7천+','새벽 1시까지'],pid:'ChIJq6qlKY8pC18RozmCF8HX7Jw',q:'Ramen Shingen Sapporo'}]}
+};
+const FIXED=[
+ {name:'항공 왕복 OZ174 + KE766',min:35,max:50,note:'실시간 예약가'},
+ {name:'렌터카 4일 풀커버+유류+주차 (1/3)',min:20,max:26,note:'시엔타급 미니밴'},
+ {name:'술·간식·기타 3일 밤',min:15,max:19,note:'바·사케·유심 포함'}];
+const FIXED_MIN=70, FIXED_MAX=95;
+const STEPS=[
+ {label:'숙소',head:['STAY','숙소부터 — 3박 한 곳 고정','기준: 대욕장 · 주차 · 스스키노 도보권'],groups:['hotel']},
+ {label:'Day 1',head:['DAY 1 · 8/18 화','도착 — 몸만 푼다','14:20 인천 출발 → 17:00 신치토세 → 렌터카 → 체크인. 첫날 관광 없음이 룰.'],groups:['d1dinner'],fixed:'고정: ✈ OZ174 → 🚗 렌터카 수령 → 🏨 체크인 → 저녁 → ♨ 대욕장'},
+ {label:'Day 2',head:['DAY 2 · 8/19 수','오타루 — 운하, 스시, 그리고 술','왕복 운전 약 2h30m. 운하 산책은 사진 찍을 만큼만(걷기 최소화 룰).'],groups:['d2lunch','d2course','d2dinner'],fixed:'고정: 09:30 출발 → 오타루 운하 40분 → 점심 → 낮 코스 → 17:40 호텔 주차 → 저녁'},
+ {label:'Day 3',head:['DAY 3 · 8/20 목','물의 날 — 호수 아니면 온천','왕복 운전 약 2h20m. 이쿠라 조식 먹고 느긋하게 출발.'],groups:['d3day','d3dinner','d3night'],fixed:'고정: 10:00 조식 → 낮 코스 → 17:30 호텔 주차 → 저녁 → 밤 옵션'},
+ {label:'Day 4',head:['DAY 4 · 8/21 금','라멘 한 그릇, 귀국','10:00 체크아웃 → 주유 → 11:30 렌터카 반납 → 14:15 KE766 → 17:15 인천.'],groups:['d4ramen']},
+ {label:'정리',head:['SUMMARY','선택 정리','이대로 복사해서 채팅에 붙여넣으면, 이 조합으로 최종 일정표를 만들어 드립니다.'],groups:[],summary:1}];
+const state={}; for(const k in G) if(G[k].multi) state[k]=new Set();
+
+// ---------------- render ----------------
+const fmt=n=>{const v=n%1?n.toFixed(1):n;return v+'만'};
+const priceTxt=it=>it.min==null?'실시간':(it.prN&&it.min===0?'무료':(it.min===it.max?fmt(it.min):fmt(it.min)+'~'+fmt(it.max)));
+const mapUrl=it=>{let u='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(it.q||it.nm);if(it.pid)u+='&query_place_id='+it.pid;return u};
+function card(it,g){
+  const rate=it.stTxt?`<span class="rate">${it.stTxt}</span>`:(it.star?`<span class="rate">★${it.star.toFixed(1)} <small>· 리뷰 ${it.rev.toLocaleString()}</small></span>`:'');
+  return `<div class="card" role="button" tabindex="0" data-id="${it.id}">
+   <span class="ph"><img data-th="${it.vid}" alt="${it.nm}">
+     ${it.best?'<span class="best">기존 추천</span>':''}
+     <span class="vc">${it.vc}</span><span class="check"></span></span>
+   <span class="bd">
+     <span class="nm"><b>${it.nm}</b>${rate}</span>
+     <span class="pr">${priceTxt(it)} <small>${it.prN&&it.min!==0?'· '+it.prN:(it.min!=null&&it.min!==0?'· 1인':'')}</small></span>
+     <span class="why">${it.why}</span>
+     <span class="tags">${(it.tags||[]).map(t=>`<span class="tag${t.startsWith('⚠')?' warn':''}">${t}</span>`).join('')}</span>
+     <span class="lk"><a href="https://youtu.be/${it.vid}" target="_blank" rel="noopener" onclick="event.stopPropagation()">▶ 영상 보기</a><a href="${mapUrl(it)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📍 구글맵</a></span>
+   </span></div>`;
+}
+const stepsEl=document.getElementById('steps'), railEl=document.getElementById('rail');
+STEPS.forEach((s,i)=>{
+  railEl.insertAdjacentHTML('beforeend',`<button data-step="${i}"${i===0?' class="on"':''}>${s.label}</button>`);
+  let html=`<section class="step${i===0?' on':''}" id="st${i}">
+    <div class="dayhead"><span class="pill">${s.head[0]}</span><h2>${s.head[1]}</h2><p>${s.head[2]}</p></div>`;
+  if(s.fixed) html+=`<div class="fixedline"><b>${s.fixed}</b></div>`;
+  if(i===2) html+=`<div class="notice" id="wedNotice">⚠ 이세즈시는 수요일 휴무 — Day 2(수)와 Day 3(목) 일정을 맞바꿔 목요일에 오타루를 갑니다. 최종 일정표에서 반영해 드려요.</div>`;
+  s.groups.forEach(k=>{
+    const g=G[k];
+    html+=`<div class="group" data-key="${k}"><div class="gh"><span class="t">${g.time}</span><h3>${g.t}</h3><span class="opt">${g.multi?'여러 개 가능':'옆으로 넘겨보세요'}</span></div>
+      <div class="row">${g.items.map(it=>card(it,g)).join('')}</div>
+      <div class="dots">${g.items.map(()=>'<i></i>').join('')}</div></div>`;
+  });
+  if(s.summary) html+=`
+    <div class="sum-block"><h4>일정 미리보기</h4><div class="tl" id="tlOut"></div></div>
+    <div class="sum-block"><h4>1인 예산 (원화)</h4><div id="budgetOut"></div></div>
+    <div class="sum-block"><h4>예약 데드라인</h4><div id="deadlineOut"></div></div>
+    <button class="btn" id="copyBtn">선택 결과 복사하기</button>
+    <button class="btn ghost" id="resetBtn">처음부터 다시 고르기</button>`;
+  html+=`</section>`;
+  stepsEl.insertAdjacentHTML('beforeend',html);
+});
+// inject thumbs
+document.querySelectorAll('img[data-th]').forEach(im=>{const b=THUMBS[im.dataset.th];if(b)im.src='data:image/jpeg;base64,'+b;});
+
+// ---------------- interaction ----------------
+document.querySelectorAll('.group').forEach(el=>{
+  const key=el.dataset.key,g=G[key];
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('.card');if(c){e.preventDefault();c.click();}}});
+  el.addEventListener('click',e=>{
+    const card=e.target.closest('.card');if(!card)return;
+    const id=card.dataset.id;
+    if(g.multi){const s=state[key];s.has(id)?(s.delete(id),card.classList.remove('sel')):(s.add(id),card.classList.add('sel'));}
+    else{state[key]=id;el.querySelectorAll('.card').forEach(c=>c.classList.toggle('sel',c.dataset.id===id));}
+    update();
+  });
+});
+let cur=0;const railBtns=[...railEl.querySelectorAll('button')];
+function goto(i){cur=i;
+  document.querySelectorAll('.step').forEach((s,j)=>s.classList.toggle('on',j===i));
+  railBtns.forEach((b,j)=>b.classList.toggle('on',j===i));
+  railBtns[i].scrollIntoView({inline:'center',block:'nearest'});
+  window.scrollTo({top:0,behavior:'smooth'});update();}
+railBtns.forEach(b=>b.addEventListener('click',()=>goto(+b.dataset.step)));
+document.getElementById('nextBtn').addEventListener('click',()=>{if(cur<STEPS.length-1)goto(cur+1);});
+
+const pickOf=k=>state[k]?G[k].items.find(x=>x.id===state[k]):null;
+function stepDone(i){const s=STEPS[i];if(s.summary)return false;
+  return s.groups.every(k=>G[k].multi?true:!!state[k]);}
+function selected(){const out=[];
+  for(const k in G){const g=G[k];
+    if(g.multi)(state[k]||new Set()).forEach(id=>out.push({k,g,it:g.items.find(x=>x.id===id)}));
+    else if(state[k])out.push({k,g,it:g.items.find(x=>x.id===state[k])});}
+  return out;}
+function budget(){let min=FIXED_MIN,max=FIXED_MAX,unknown=[];
+  selected().forEach(({it})=>{if(it.min==null){unknown.push(it.nm);return}min+=it.min;max+=it.max;});
+  return{min,max,unknown};}
+function update(){
+  railBtns.forEach((b,i)=>b.classList.toggle('done',stepDone(i)));
+  const wn=document.getElementById('wedNotice');if(wn)wn.classList.toggle('show',state.d2lunch==='isezushi');
+  const {min,max,unknown}=budget();
+  document.getElementById('barAmt').innerHTML=`₩${Math.round(min)}만~${Math.round(max)}만 <em>/1인</em>`;
+  document.getElementById('barNote').textContent=unknown.length?'· 호텔 실시간가 별도':'';
+  const nb=document.getElementById('nextBtn');
+  nb.textContent=cur===STEPS.length-1?'완료':'다음';nb.style.visibility=cur===STEPS.length-1?'hidden':'visible';
+  if(cur===STEPS.length-1)renderSummary();
+}
+const P=(k,fb)=>{const it=pickOf(k);return it?`<b>${it.nm}</b>`:`<i style="color:var(--faint)">${fb} 미선택</i>`};
+const pk=k=>pickOf(k)?' pick':'';
+function renderSummary(){
+  const swap=state.d2lunch==='isezushi';
+  const d2t=swap?'DAY 3 · 8/20 목 (스왑됨)':'DAY 2 · 8/19 수';
+  const d3t=swap?'DAY 2 · 8/19 수 (스왑됨)':'DAY 3 · 8/20 목';
+  const night=[...(state.d3night||[])].map(id=>G.d3night.items.find(x=>x.id===id));
+  let tl=`<div class="dayt">DAY 1 · 8/18 화</div>
+   <div class="it"><span class="tm">17:00</span>신치토세 도착 → 렌터카 → 체크인 ${P('hotel','숙소')}</div>
+   <div class="it${pk('d1dinner')}"><span class="tm">20:30</span>${P('d1dinner','수프카레')} → 대욕장</div>
+   <div class="dayt">${d2t} — 오타루</div>
+   <div class="it"><span class="tm">09:30</span>출발 → 오타루 운하 산책 40분</div>
+   <div class="it${pk('d2lunch')}"><span class="tm">11:40</span>점심 ${P('d2lunch','점심')}</div>
+   <div class="it${pk('d2course')}"><span class="tm">14:00</span>${P('d2course','낮 코스')}</div>
+   <div class="it"><span class="tm">17:40</span>🅿️ 호텔 주차 → 대욕장 — 지금부터 마셔도 되는 시간</div>
+   <div class="it${pk('d2dinner')}"><span class="tm">19:30</span>${P('d2dinner','징기스칸')} → 위스키 바</div>
+   <div class="dayt">${d3t} — 물</div>
+   <div class="it"><span class="tm">10:00</span>조식 → 느긋하게 출발</div>
+   <div class="it${pk('d3day')}"><span class="tm">13:00</span>${P('d3day','낮 코스')}</div>
+   <div class="it"><span class="tm">17:30</span>🅿️ 호텔 주차 → 휴식</div>
+   <div class="it${pk('d3dinner')}"><span class="tm">19:30</span>${P('d3dinner','해산물 저녁')}</div>`;
+  if(night.length)tl+=`<div class="it pick"><span class="tm">21:30</span>${night.map(n=>'<b>'+n.nm+'</b>').join(' + ')}</div>`;
+  tl+=`<div class="dayt">DAY 4 · 8/21 금</div>
+   <div class="it"><span class="tm">10:00</span>체크아웃 → 주유 → 11:30 렌터카 반납</div>
+   <div class="it${pk('d4ramen')}"><span class="tm">12:00</span>${P('d4ramen','라멘')}</div>
+   <div class="it"><span class="tm">14:15</span>KE766 → 17:15 인천</div>`;
+  document.getElementById('tlOut').innerHTML=tl;
+  const {min,max,unknown}=budget();
+  let b=FIXED.map(f=>`<div class="sum-row"><span class="l">${f.name}${f.note?`<small>${f.note}</small>`:''}</span><span class="v">${f.min}만~${f.max}만</span></div>`).join('');
+  b+=`<div class="sum-row"><span class="l">선택 항목 소계<small>숙소·식사·액티비티</small></span><span class="v">${fmt(Math.round((min-FIXED_MIN)*10)/10)}~${fmt(Math.round((max-FIXED_MAX)*10)/10)}</span></div>`;
+  b+=`<div class="sum-row total"><span class="l">1인 합계</span><span class="v">₩${Math.round(min)}만~${Math.round(max)}만</span></div>`;
+  if(unknown.length)b+=`<div class="sum-row"><span class="l" style="color:var(--warn)">＋ ${unknown.join(', ')} 실시간 가격 별도</span><span class="v"></span></div>`;
+  b+=`<div class="sum-row"><span class="l" style="color:var(--faint)">3인 전체 대략</span><span class="v">₩${Math.round(min*3)}만~${Math.round(max*3)}만${unknown.length?'+α':''}</span></div>`;
+  document.getElementById('budgetOut').innerHTML=b;
+  const DL=[
+   {d:'지금',now:1,t:'항공 OZ174+KE766 · 호텔 · 렌터카 예약'},
+   {d:'7/21(화) 09:15 JST',now:1,t:'닛카 요이치 투어 예약 오픈 — 알람 걸 것',c:()=>state.d2course==='nikka'},
+   {d:'D-30 권장',t:'이세즈시 오마카세 전화 예약 (2개월 전부터 접수)',c:()=>state.d2lunch==='isezushi'},
+   {d:'D-14 권장',t:'카노아 카누 회차 예약',c:()=>state.d3day==='canoe'},
+   {d:'D-7 권장',t:'우미하치쿄 저녁 예약',c:()=>state.d3dinner==='hachikyo'},
+   {d:'D-7 권장',t:'마사진 예약 (예약 경쟁 심함)',c:()=>state.d2dinner==='masajin'},
+   {d:'D-7 권장',t:'카니혼케 코스 예약',c:()=>state.d3dinner==='kani'},
+   {d:'출발 전',t:'국제운전면허증 3명 전원 발급'}];
+  document.getElementById('deadlineOut').innerHTML=DL.filter(x=>!x.c||x.c()).map(x=>`<div class="deadline"><span class="d${x.now?' now':''}">${x.d}</span><span>${x.t}</span></div>`).join('');
+  document.getElementById('copyBtn').onclick=()=>{
+    const txt='🗺 홋카이도 3박4일 (8/18–21, 3인) 선택 결과\n'
+     +selected().map(({g,it})=>`· [${g.t.replace(/ \(.*\)/,'')}] ${it.nm}`).join('\n')
+     +`\n💰 1인 ₩${Math.round(min)}만~${Math.round(max)}만`+(unknown.length?' + 호텔 실시간가':'')
+     +(state.d2lunch==='isezushi'?'\n⚠ 이세즈시 수요일 휴무 → Day2↔Day3 스왑':'');
+    navigator.clipboard.writeText(txt).then(()=>{
+      const btn=document.getElementById('copyBtn');btn.textContent='복사 완료 — 채팅에 붙여넣으면 최종 일정표 제작';
+      setTimeout(()=>btn.textContent='선택 결과 복사하기',2600);});};
+  document.getElementById('resetBtn').onclick=()=>{
+    for(const k in G){G[k].multi?state[k]=new Set():delete state[k];}
+    document.querySelectorAll('.card.sel').forEach(c=>c.classList.remove('sel'));goto(0);};
+}
+update();
+</script>
+</body>
+</html>
