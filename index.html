@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나만의 여행 플래너</title>
+  <meta name="description" content="날짜별 일정표와 예산·경비를 한 곳에서 관리하는 나만의 여행 플래너" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="wrap header-inner">
+      <h1 class="brand">🧳 나만의 여행 플래너</h1>
+      <button id="newTripBtn" class="btn btn-primary">+ 새 여행</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 여행 목록 화면 -->
+    <section id="tripListView">
+      <div class="section-head">
+        <h2>내 여행</h2>
+        <span id="tripCount" class="muted"></span>
+      </div>
+      <div id="tripList" class="trip-grid"></div>
+      <div id="emptyTrips" class="empty">
+        <p>아직 등록된 여행이 없어요.</p>
+        <button class="btn btn-primary" data-action="new-trip">첫 여행 계획 시작하기</button>
+      </div>
+    </section>
+
+    <!-- 여행 상세 화면 -->
+    <section id="tripDetailView" hidden>
+      <button class="btn btn-ghost back-btn" data-action="back">← 여행 목록</button>
+
+      <div class="trip-hero">
+        <div>
+          <h2 id="detailName"></h2>
+          <p id="detailMeta" class="muted"></p>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-ghost" data-action="edit-trip">편집</button>
+          <button class="btn btn-danger-ghost" data-action="delete-trip">삭제</button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="itinerary">📅 일정표</button>
+        <button class="tab" data-tab="budget">💰 예산·경비</button>
+      </div>
+
+      <!-- 일정 탭 -->
+      <div id="tab-itinerary" class="tab-panel">
+        <div id="dayList"></div>
+      </div>
+
+      <!-- 예산 탭 -->
+      <div id="tab-budget" class="tab-panel" hidden>
+        <div class="budget-summary">
+          <div class="stat">
+            <span class="stat-label">총 예산</span>
+            <strong id="budgetTotal" class="stat-value">-</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">지출 합계</span>
+            <strong id="spentTotal" class="stat-value">₩0</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">남은 예산</span>
+            <strong id="remainTotal" class="stat-value">-</strong>
+          </div>
+        </div>
+
+        <div id="budgetBars" class="budget-bars"></div>
+
+        <div class="section-head">
+          <h3>지출 내역</h3>
+          <button class="btn btn-primary btn-sm" data-action="add-expense">+ 지출 추가</button>
+        </div>
+        <div id="expenseList" class="expense-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 여행 생성/편집 모달 -->
+  <div id="tripModal" class="modal" hidden>
+    <div class="modal-card">
+      <h3 id="tripModalTitle">새 여행</h3>
+      <form id="tripForm">
+        <label>여행 이름
+          <input name="name" type="text" placeholder="예: 오사카 가족여행" required />
+        </label>
+        <label>여행지
+          <input name="destination" type="text" placeholder="예: 일본 오사카" />
+        </label>
+        <div class="row">
+          <label>시작일
+            <input name="startDate" type="date" required />
+          </label>
+          <label>종료일
+            <input name="endDate" type="date" required />
+          </label>
+        </div>
+        <label>총 예산 (원, 선택)
+          <input name="budget" type="number" min="0" step="1000" placeholder="예: 1500000" />
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-action="close-modal">취소</button>
+          <button type="submit" class="btn btn-primary">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 일정 항목 모달 -->
+  <div id="itemModal" class="modal" hidden>
+    <div class="modal-card">
+      <h3 id="itemModalTitle">일정 추가</h3>
+      <form id="itemForm">
+        <input type="hidden" name="date" />
+        <input type="hidden" name="id" />
+        <div class="row">
+          <label>시간
+            <input name="time" type="time" />
+          </label>
+          <label>장소
+            <input name="place" type="text" placeholder="예: 오사카성" required />
+          </label>
+        </div>
+        <label>메모
+          <textarea name="memo" rows="3" placeholder="예약 정보, 교통편, 준비물 등"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-action="close-modal">취소</button>
+          <button type="submit" class="btn btn-primary">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 지출 모달 -->
+  <div id="expenseModal" class="modal" hidden>
+    <div class="modal-card">
+      <h3 id="expenseModalTitle">지출 추가</h3>
+      <form id="expenseForm">
+        <input type="hidden" name="id" />
+        <div class="row">
+          <label>날짜
+            <input name="date" type="date" />
+          </label>
+          <label>분류
+            <select name="category">
+              <option value="교통">🚕 교통</option>
+              <option value="숙박">🏨 숙박</option>
+              <option value="식비">🍜 식비</option>
+              <option value="관광">🎟️ 관광</option>
+              <option value="쇼핑">🛍️ 쇼핑</option>
+              <option value="기타">📌 기타</option>
+            </select>
+          </label>
+        </div>
+        <label>내용
+          <input name="title" type="text" placeholder="예: 간사이공항 리무진" required />
+        </label>
+        <label>금액 (원)
+          <input name="amount" type="number" min="0" step="100" placeholder="예: 25000" required />
+        </label>
+        <label>메모
+          <textarea name="memo" rows="2" placeholder="선택"></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-action="close-modal">취소</button>
+          <button type="submit" class="btn btn-primary">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="app-footer wrap">
+    <p class="muted">데이터는 이 브라우저에만 저장됩니다 (localStorage). · <button class="link-btn" data-action="export">내보내기</button> · <button class="link-btn" data-action="import">가져오기</button></p>
+    <input type="file" id="importFile" accept="application/json" hidden />
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
