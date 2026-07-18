@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>홋카이도 3박4일 확정 일정 · 삿포로</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F7FA; --card:#FFF; --ink:#1A2433; --sub:#64748B; --faint:#94A3B8;
+  --line:#E6EAF0; --blue:#1A6DF2; --blue-deep:#1257C8; --blue-soft:#EBF2FE;
+  --star:#F59E0B; --hot:#F43F5E; --hot-soft:#FFF0F3; --warn:#C2410C; --warn-soft:#FEF1E7;
+  --ok:#0F9D58; --ok-soft:#E7F6EE;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'IBM Plex Sans KR',sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
+.mono{font-family:'IBM Plex Mono',monospace}
+.wrap{max-width:720px;margin:0 auto;padding:0 0 60px}
+a{color:inherit;text-decoration:none}
+img{display:block;background:#DDE3EA}
+
+.hero{padding:26px 18px 14px}
+.hero .k{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;color:var(--blue);font-weight:700}
+.hero h1{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:7px 0 5px;line-height:1.25}
+.hero .meta{font-size:12.5px;color:var(--sub);display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.hero .meta b{color:var(--ink);font-weight:600}
+.hero .meta span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+
+/* 설계 원칙 */
+.rules{margin:8px 18px 0;background:linear-gradient(135deg,#0C1220,#1A2740);color:#fff;border-radius:18px;padding:16px 17px}
+.rules h2{font-size:12px;font-weight:700;letter-spacing:.04em;color:#7FB0FF;margin-bottom:10px;font-family:'IBM Plex Mono',monospace}
+.rules ul{list-style:none;display:grid;gap:8px}
+.rules li{font-size:12.7px;line-height:1.5;padding-left:24px;position:relative;color:#DCE4F0}
+.rules li b{color:#fff;font-weight:600}
+.rules li em{font-style:normal;position:absolute;left:0;top:0}
+
+/* day nav */
+.nav{display:flex;gap:6px;position:sticky;top:0;background:linear-gradient(var(--bg) 82%,rgba(245,247,250,0));padding:12px 18px;z-index:20;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex-shrink:0;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 13px;font-size:12.5px;font-weight:600;color:var(--sub);white-space:nowrap;line-height:1.2}
+.nav a b{display:block;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink)}
+.nav a small{font-size:10px;color:var(--faint);font-weight:500}
+
+/* day */
+.day{margin:6px 18px 0}
+.dhead{border-radius:16px 16px 0 0;padding:15px 16px 13px;color:#fff;position:relative;overflow:hidden}
+.day.d1 .dhead{background:linear-gradient(120deg,#1257C8,#1A6DF2)}
+.day.d2 .dhead{background:linear-gradient(120deg,#0E7490,#0EA5E9)}
+.day.d3 .dhead{background:linear-gradient(120deg,#9333EA,#C026D3)}
+.day.d4 .dhead{background:linear-gradient(120deg,#B45309,#F59E0B)}
+.dhead .dn{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;opacity:.85;letter-spacing:.08em}
+.dhead .dt{font-size:19px;font-weight:700;letter-spacing:-.01em;margin:2px 0 3px}
+.dhead .ds{font-size:12.5px;opacity:.92}
+.dhead .dchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.dhead .dchips span{font-size:11px;font-weight:600;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 9px}
+
+.body{background:var(--card);border:1px solid var(--line);border-top:none;border-radius:0 0 16px 16px;padding:4px 0 8px}
+
+.slot{display:flex;gap:12px;padding:13px 15px;border-top:1px solid var(--line)}
+.slot:first-child{border-top:none}
+.slot .tm{flex-shrink:0;width:46px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:700;color:var(--blue);padding-top:1px}
+.slot.fix .tm{color:var(--faint)}
+.slot .body-r{flex:1;min-width:0}
+.slot .tag{font-size:10px;font-weight:700;letter-spacing:.03em;color:var(--faint);text-transform:uppercase}
+.slot .nm{font-size:15.5px;font-weight:700;letter-spacing:-.01em;margin-top:1px;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.slot .nm .area{font-size:11px;color:var(--faint);font-weight:500}
+.slot.fix .nm{font-size:13.5px;font-weight:600;color:var(--sub)}
+.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-top:9px}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.chip{font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--sub)}
+.chip.yt{background:#FEECEC;color:#DC2626}
+.chip.gm{background:#FFF7E6;color:#B45309}
+.chip.hook{background:var(--blue-soft);color:var(--blue-deep);font-family:'IBM Plex Sans KR',sans-serif}
+.chip.warn{background:var(--warn-soft);color:var(--warn);font-family:'IBM Plex Sans KR',sans-serif}
+.why{font-size:12.7px;color:var(--sub);line-height:1.55;margin-top:8px}
+.note{font-size:12px;line-height:1.5;margin-top:8px;padding:8px 11px;border-radius:10px;background:var(--blue-soft);color:var(--blue-deep);font-weight:500}
+.note.drive{background:#EEF2F7;color:#475569}
+.note.onsen{background:var(--ok-soft);color:#0B7A43}
+.note.warn{background:var(--warn-soft);color:var(--warn)}
+.alt{font-size:11.5px;color:var(--faint);margin-top:6px}
+.alt b{color:var(--sub);font-weight:600}
+.lk{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.lk a{font-size:11px;font-weight:700;color:var(--blue);border:1px solid var(--line);border-radius:8px;padding:4px 9px;background:var(--bg)}
+
+/* panels */
+.panel{margin:16px 18px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 17px}
+.panel h2{font-size:14px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.chk{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.5}
+.chk:first-of-type{border-top:none}
+.chk .d{flex-shrink:0;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;height:fit-content;margin-top:1px}
+.chk .d.hot{background:var(--hot-soft);color:var(--hot)}
+.chk .d.mid{background:var(--warn-soft);color:var(--warn)}
+.chk b{font-weight:600}
+.chk .sub{color:var(--sub);font-size:12px}
+
+.bud{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
+.bud:first-of-type{border-top:none}
+.bud .l b{font-weight:600}
+.bud .l small{color:var(--faint);font-size:11px;margin-left:5px}
+.bud .v{font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--ink);white-space:nowrap}
+.bud .v.free{color:var(--ok)}
+.bud.total{border-top:2px solid var(--ink);margin-top:4px;padding-top:11px}
+.bud.total .v{color:var(--blue);font-size:15px}
+.disc{font-size:11.5px;color:var(--sub);line-height:1.6;margin-top:11px;padding:10px 12px;background:var(--bg);border-radius:10px}
+.disc b{color:var(--warn)}
+
+footer{text-align:center;font-size:11px;color:var(--faint);padding:24px 18px 0;line-height:1.7}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="k">HOKKAIDO · SAPPORO — FINAL PLAN</div>
+    <h1>삿포로 3박4일, 동선이 서는 확정 일정</h1>
+    <div class="meta">
+      <span><b>8/18(화)–8/21(금)</b> · 3박4일</span>
+      <span>성인 3인</span>
+      <span>렌터카(시엔타급)</span>
+      <span>숙소 1곳 고정</span>
+    </div>
+  </div>
+
+  <div class="rules">
+    <h2>이렇게 짰습니다 — 설계 원칙 5</h2>
+    <ul>
+      <li><em>🍶</em><b>술은 밤 스스키노에서만.</b> 낮 운전자 음주 0, 매일 호텔 주차 선행 → 음주운전 원천 차단.</li>
+      <li><em>♨️</em><b>온천·사우나 매일 1회.</b> 호텔 대욕장+사우나 · 시코쓰코 호반 비탕 · 예비로 조잔케이.</li>
+      <li><em>🌅</em><b>붐빔 회피 = 오픈런.</b> 스시·시장은 아침 일찍, 명소는 해질녘 짧게 치고 빠짐.</li>
+      <li><em>🚗</em><b>하루 왕복 운전 ≤ 2.5h.</b> 숙소는 스스키노 한 곳 고정, 매일 저녁엔 도보권으로 복귀.</li>
+      <li><em>📅</em><b>수요일 휴무 반영.</b> 오타루(이세즈시 수요일 휴무)는 목요일, 남쪽(시코쓰코)은 수요일에 자동 배치.</li>
+    </ul>
+  </div>
+
+  <nav class="nav" id="nav"></nav>
+  <div id="days"></div>
+
+  <div class="panel">
+    <h2>🎟️ 예약 체크리스트 <span style="font-size:11px;font-weight:500;color:var(--sub)">— 오늘 2026.07.18 기준</span></h2>
+    <div id="chk"></div>
+  </div>
+
+  <div class="panel">
+    <h2>💰 예상 경비 <span style="font-size:11px;font-weight:500;color:var(--sub)">— 성인 1인 · 항공 제외</span></h2>
+    <div id="bud"></div>
+    <div class="disc">
+      환율 <b class="mono" style="color:var(--warn)">100엔 ≈ 915원</b> (2026.07 조사 시점). <b>‘무료’는 검증된 사실</b>이며(닛카 요이치 시음·삿포로 맥주박물관·다나카주조), 그 외 금액은 <b>예상 범위</b>입니다 — 식당·체험 실비는 방문 시점에 따라 달라지니 <b>예약·결제 전 실시간 확인</b>하세요. 렌터카·주유·주차·톨은 3인 분할 기준.
+    </div>
+  </div>
+
+  <footer>
+    검증 데이터: 장소 33곳의 구글맵 평점·리뷰수 및 매칭 유튜브 조회수(2026.07 조사). 썸네일은 유튜브 실화면을 파일에 내장.<br>
+    ▶영상·📍지도 링크는 실제 유튜브/구글맵으로 이동합니다. 미검증 수치는 표기하지 않았습니다.
+  </footer>
+</div>
+
+<script>
+const THUMBS = __THUMBS__;
+const mapUrl=(q,pid)=>{let u='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);if(pid)u+='&query_place_id='+pid;return u};
+
+const DAYS=[
+{cls:'d1',dn:'DAY 1',dt:'8/18 (화) · 삿포로 입성',ds:'공항 17:00 도착 → 스스키노 밤. 첫날은 짐 풀고 도보권에서만.',dchips:['🚗 운전 0.5h','♨️ 호텔 사우나','🍶 스스키노 첫 밤'],slots:[
+ {fix:1,tm:'17:00',tag:'도착',nm:'신치토세공항 (OZ174 착)',note:'렌터카 수령 → 삿포로行. 국제선 도착 후 렌터카 카운터 여유 있게.'},
+ {tm:'18:15',tag:'체크인',nm:'베셀 캄파나 스스키노',area:'스스키노 도보 4분',th:'z3T1B1NdZlc',chips:[['gm','★4.5 · 리뷰 2,168'],['yt','▶ 1.6만 룸투어'],['hook','이쿠라 무제한 조식'],['hook','대욕장+사우나']],why:'3곳 중 평점 최고에 사우나 보유 — 취향 적중. 스스키노 도보 4분이라 밤 이동이 전부 도보권.',map:['Vessel Hotel Campana Susukino','ChIJcXx_4_QpC18RHO3qFPXs9OQ'],vid:'z3T1B1NdZlc',note:['drive','🅿️ 체크인과 동시에 주차 완료 — 오늘부터 밤엔 차를 안 씁니다(음주 대비).']},
+ {tm:'19:30',tag:'저녁 1차',nm:'마사진 스스키노 본점',area:'징기스칸',th:'1IbHX_l9PrY',chips:[['gm','★4.9 · 리뷰 2,375'],['yt','▶ 예약 밀착 다큐'],['hook','구글맵 최상위'],['warn','예약 전쟁']],why:'리뷰 2,375개에 평점 4.9 — 삿포로 징기스칸 정점. 첫날 밤 양고기+생맥주로 여행 개시.',map:['Masajin Susukino Sapporo','ChIJBeL24AcpC18RTUAVBWUl7Vw'],vid:'dv6Uujbw7fE',alt:['우타리 화로구이','1954년 노포 ★4.7 · 122만회 밀착 다큐']},
+ {tm:'21:30',tag:'저녁 2차',nm:'라멘 신겐',area:'미소라멘',chips:[['gm','★4.1 · 리뷰 7,381'],['yt','▶ 성지 방문기'],['hook','현지인 줄이 더 김']],why:'관광객보다 현지인 줄이 긴 미소라멘. 리뷰 수로는 삿포로 라멘 최상위권 — 2차 해장 겸.',map:['Ramen Shingen Sapporo','ChIJq6qlKY8pC18RozmCF8HX7Jw'],vid:'GuazjnEDPEU',alt:['다루마 본점','원조격 징기스칸 · 새벽 5시까지']},
+ {tm:'22:30',tag:'시메',nm:'파르페테리아 파루',area:'시메파르페',th:'AsIPgfkrXrk',chips:[['gm','★4.2 · 리뷰 1,198'],['yt','▶ 시메파르페 직캠'],['hook','새벽 2시까지']],why:'삿포로 밤문화 “시메파르페”의 발원지. 술 마신 뒤 파르페로 하루를 닫는 그 코스.',map:['Parfaiteria Pal Sapporo','ChIJ02KmG4QpC18RGdiqVSNFRWY'],vid:'r7eB73YXUI4',note:['onsen','호텔 복귀 → 대욕장+사우나로 마무리.']},
+]},
+
+{cls:'d2',dn:'DAY 2',dt:'8/19 (수) · 남쪽 원정: 시코쓰코',ds:'수요일이라 오타루(이세즈시 휴무)를 피하고 남쪽으로. 카누 + 호반 비탕.',dchips:['🚗 왕복 2h20','♨️ 시코쓰코 비탕','📸 릴스 그 장면','🚱 낮 음주 없음'],slots:[
+ {fix:1,tm:'08:30',tag:'출발',nm:'시코쓰코로 (약 1h10)',note:'오픈런으로 사람 몰리기 전 도착. 아침 일찍 = 호수 바람도 약함.'},
+ {tm:'10:00',tag:'액티비티',nm:'시코쓰코 클리어 카누',area:'시코쓰코',th:'FusRVxUvu4w',chips:[['gm','★4.9 · 리뷰 395'],['yt','▶ 16.1만회 그 장면'],['hook','수질 일본 1위'],['warn','강풍 시 취소']],why:'카누가 공중에 뜬 듯 찍히는 그 릴스의 원본. 11년 연속 수질 1위 호수라 가능한 장면.',map:['Kanoa canoe Lake Shikotsu'],vid:'FusRVxUvu4w',note:['warn','⚠ 강풍 시 취소 → 이 날 통째로 조잔케이 온천(당일치기)로 대체 가능. 예약은 실시간 확인.']},
+ {tm:'12:00',tag:'온천+점심',nm:'마루코마 온천 노천탕',area:'시코쓰코 호숫가',th:'-lUuBQMYLrc',chips:[['gm','★4.2 · 리뷰 2,880'],['yt','▶ 7.4만회 비탕 탐방'],['hook','창업 100년 비탕'],['hook','호수와 수면 연결']],why:'일본비탕회 소속, 호수 수면과 이어지는 천연 노천탕. 카누로 데운 몸을 그대로 담그는 코스.',map:['Marukoma Onsen','ChIJuXyDHXU6dV8RYRYpdyli3pk'],vid:'-lUuBQMYLrc',note:['onsen','♨️ 오늘의 온천. 입욕료·당일치기 가능 시간은 실시간 확인.']},
+ {fix:1,tm:'14:00',tag:'복귀',nm:'삿포로로 (약 1h10)',note:'왕복 약 2h20 — 하루 운전 상한 안. 오후는 호텔 휴식/사우나.'},
+ {tm:'18:30',tag:'저녁 1차',nm:'가라쿠 본점',area:'수프카레',th:'6CT5XCZ4H10',chips:[['gm','★4.3 · 리뷰 5,243'],['yt','▶ 158만회 먹방'],['hook','수프카레 1티어'],['warn','웨이팅 성지']],why:'삿포로 수프카레 검색량 1위. 158만회 먹방의 그 집 — 여행 필수 시청 영상마다 등장.',map:['Soup Curry GARAKU Sapporo','ChIJQ21rhoMpC18RmzhfndITzug'],vid:'6CT5XCZ4H10',alt:['스아게+','LINE 원격 웨이팅 = 줄 안 서고 시간 맞춰 입장 ★4.3']},
+ {tm:'20:30',tag:'저녁 2차',nm:'우미하치쿄',area:'스스키노',th:'YM_iZLxFpWQ',chips:[['gm','★4.2 · 리뷰 1,785'],['yt','▶ 이쿠라 퍼포먼스'],['hook','예약 필수']],why:'“오이사!” 구호와 함께 이쿠라를 넘치게 붓는 츳코메시 — 쇼츠에서 가장 많이 도는 삿포로 장면.',map:['Umi Hachikyo Sapporo','ChIJv57FeoQpC18RdEvZOMd7tkQ'],vid:'YM_iZLxFpWQ',note:['drive','🅿️ 차는 호텔 주차 상태 그대로 — 스스키노 전부 도보. 마음껏 음주.']},
+ {tm:'22:00',tag:'야경(선택)',nm:'모이와야마 로프웨이',area:'삿포로',th:'9jphnNk-zEc',chips:[['gm','★4.4 · 리뷰 2,803'],['yt','▶ 6.1만회 야경'],['hook','일본 신3대 야경']],why:'삿포로 야경 대표컷의 출처. 단, 흐리면 환불이 없으니 하늘 보고 결정 — 아니면 시메파르페로 대체.',map:['Mount Moiwa Ropeway','ChIJG4fqNwYqC18Rd5EvgpNdRQ8'],vid:'9jphnNk-zEc',note:['warn','⚠ 음주 후엔 운전 금지 → 택시 이동. 흐린 날은 스킵.']},
+]},
+
+{cls:'d3',dn:'DAY 3',dt:'8/20 (목) · 오타루·요이치',ds:'스시 오픈런 → 위스키 성지 → 사케 → 운하. 시음은 운전자 제외.',dchips:['🚗 왕복 ~2h','🥃 요이치 위스키','🍣 삼각시장 오픈런','🚱 낮 시음=운전자 제외'],slots:[
+ {fix:1,tm:'08:00',tag:'출발',nm:'오타루로 (약 40분)',note:'삼각시장 오픈런 위해 이른 출발. 붐비기 전 도착이 핵심.'},
+ {tm:'09:00',tag:'아침 스시',nm:'타키나미 식당',area:'오타루 삼각시장',th:'uWoAIvMzy4k',chips:[['gm','★4.2 · 리뷰 3,019'],['yt','▶ 와가마마동'],['hook','삼각시장 1등'],['warn','오픈런 권장']],why:'원하는 해산물만 골라 담는 “와가마마동”의 대표. 평일에도 웨이팅 수 시간이라 오픈런 필수.',map:['Takinami Shokudo Otaru','ChIJj79C3KzhCl8RyrFy0-Xccxc'],vid:'uWoAIvMzy4k',alt:['이세즈시','미슐랭 1스타 · 전화 예약(수요일 휴무라 오늘 배치) · 오마카세 시간 실시간 확인']},
+ {tm:'10:30',tag:'위스키',nm:'닛카 요이치 증류소',area:'요이치 (오타루서 20분)',th:'_ZuJjmGoQaQ',chips:[['gm','★4.5 · 리뷰 4,188'],['yt','▶ 4.8만회 투어'],['hook','석탄 직화'],['warn','예약 필수·선착순']],why:'세계에 몇 안 남은 석탄 직화 증류를 직관하고 시음까지 무료. 위스키파에겐 성지 그 자체.',map:['Nikka Whisky Yoichi Distillery'],vid:'_ZuJjmGoQaQ',note:['warn','🥃 운전자는 시음 자제 → 논드링커 2인이 시음. 예약은 7/21 오픈, 선착순.']},
+ {tm:'13:00',tag:'사케',nm:'다나카주조 킷코구라',area:'오타루',chips:[['gm','★4.1 · 리뷰 1,197'],['yt','▶ 양조장 견학'],['hook','무료 견학+시음'],['hook','예약 불필요']],why:'오타루 최고참 현역 사케 양조장. 조용히 숨어있는 술꾼용 코스 — 시음도 무료.',map:['Tanaka Sake Brewery Kikkogura Otaru','ChIJK3S4ul3gCl8RqOD0wRgNyyM'],vid:'Ot1yTxAP4_c',note:['drive','🥃 여기도 시음은 운전자 제외. 술은 오늘 밤 스스키노에서 몰아서.']},
+ {tm:'14:00',tag:'운하 산책',nm:'오타루 운하 · 사카이마치',area:'오타루',th:'gY76RIrFgpQ',chips:[['gm','★4.4 · 리뷰 6,715'],['yt','▶ 17.7만회 가이드'],['hook','오타루의 얼굴']],why:'홋카이도 사진 검색하면 나오는 그 컷. 사카이마치로 이어 르타오·오르골당까지 도보 한 줄.',map:['Otaru Canal','ChIJ0UxVV2ThCl8RIZdpda0H7gQ'],vid:'gY76RIrFgpQ',alt:['르타오 본점(더블 프로마주 ★4.3) · 오르골당 증기시계(정각 연주 ★4.2)','도보 동선']},
+ {fix:1,tm:'16:00',tag:'복귀',nm:'삿포로로 (약 40분)',note:'왕복 약 2h — 상한 안. 저녁은 스스키노.'},
+ {tm:'18:30',tag:'저녁',nm:'카니혼케 스스키노점',area:'게 카이세키',chips:[['gm','★4.0 · 리뷰 569'],['yt','▶ 코스 리뷰'],['hook','털게·대게 카이세키']],why:'다다미방에서 게에 집중하는 코스. 화려함보단 클래식 — 여행 후반의 진득한 한 상.',map:['Sapporo Kani Honke Susukino','ChIJ5_iKcYYpC18RoxdO_NYOpBw'],vid:'UCWd_6hh_GA',alt:['스미레 스스키노점','미소라멘 원류 ★3.9 · 56.7만회 먹방'],note:['onsen','♨️ 마무리는 호텔 사우나.']},
+]},
+
+{cls:'d4',dn:'DAY 4',dt:'8/21 (금) · 삿포로 오전 → 귀국',ds:'KE766 14:15 발. 오전 짧게 한 곳 + 선물, 렌터카 반납하고 공항.',dchips:['🚗 공항 ~1h','🛍️ 선물','✈️ 14:15 귀국'],slots:[
+ {tm:'08:00',tag:'조식',nm:'베셀 캄파나 조식',area:'이쿠라 무제한',chips:[['hook','이쿠라 카이센동'],['hook','호텔 내 도보 0분']],why:'마지막 아침은 호텔 조식으로 여유. 이쿠라 무제한이 이 호텔의 시그니처.',map:['Vessel Hotel Campana Susukino','ChIJcXx_4_QpC18RHO3qFPXs9OQ']},
+ {tm:'09:00',tag:'마지막 한 곳',nm:'롯카테이 삿포로본점',area:'삿포로역 · 선물',th:'1lv7sGmWh4Q',chips:[['gm','★4.3 · 리뷰 4,207'],['yt','▶ 6.1천회 투어'],['hook','마루세이 아이스샌드']],why:'버터샌드의 그 롯카테이. 본점 2층 카페 아이스샌드 + 선물 한 번에 — 걷기 최소.',map:['Rokkatei Sapporo Main Store','ChIJN5rQlZ8pC18RHrY67ROV2mo'],vid:'1lv7sGmWh4Q',alt:['니조시장','아침 카이센동 원하면 · ★3.8 물가 주의 · 5.3만회 시장 투어']},
+ {fix:1,tm:'10:00',tag:'반납·이동',nm:'렌터카 반납 → 신치토세 (약 1h)',note:'국제선 2.5h 전 도착 목표. 반납 버퍼 포함해 10시 출발이면 11:45 공항.'},
+ {fix:1,tm:'11:45',tag:'공항',nm:'신치토세공항 도착',note:'KE766 14:15 발. 남는 시간은 공항 쇼핑·점심.'},
+ {fix:1,tm:'14:15',tag:'귀국',nm:'KE766 이륙 → 17:15 도착',note:'수고하셨습니다 ✈️'},
+]},
+];
+
+const DEADLINES=[
+ {d:'🔴 D-3',t:'닛카 요이치 증류소 투어',s:'7/21(화) 09:15 JST 예약 오픈 — 선착순. 오픈과 동시에 잡아야 함(오늘 기준 3일 뒤).',c:'hot'},
+ {d:'🔴 즉시',t:'항공 · 숙소(베셀 캄파나) · 렌터카',s:'8월 성수기 — 지금 확정하지 않으면 요금·객실 급변동.',c:'hot'},
+ {d:'🔴 임박',t:'이세즈시 (선택 시)',s:'2개월 전부터 전화 예약. 8월이면 이미 예약 창 열림 — 갈 거면 지금.',c:'hot'},
+ {d:'🟡 사전',t:'마사진 스스키노 (Day1 저녁)',s:'예약 전쟁 — 온라인/전화로 미리. 못 잡으면 우타리로 대체.',c:'mid'},
+ {d:'🟡 사전',t:'우미하치쿄 (Day2 2차)',s:'예약 필수. 이쿠라 퍼포먼스 자리 한정.',c:'mid'},
+ {d:'🟡 당일',t:'스아게+ (수프카레 대안)',s:'LINE 원격 웨이팅 등록 = 줄 안 서고 도착. 붐빔 회피 팁.',c:'mid'},
+];
+
+const BUDGET=[
+ {l:'렌터카(시엔타급) + 주유·주차·톨',s:'3박4일 · 3인 분할',v:'실시간 확인'},
+ {l:'식사(맛집 중심 · 1일 2~3끼)',s:'징기스칸·수프카레·스시·게',v:'예상 ₩120,000~200,000'},
+ {l:'시코쓰코 클리어 카누',s:'체험',v:'예상 ₩30,000~50,000'},
+ {l:'마루코마 온천 입욕',s:'당일치기',v:'실시간 확인'},
+ {l:'닛카 요이치 증류소 · 삿포로 맥주박물관 · 다나카주조 시음',s:'입장·시음',v:'무료',free:1},
+ {l:'모이와 로프웨이(선택) · 오르골당 등',s:'명소',v:'예상 ₩15,000~30,000'},
+ {l:'선물(롯카테이·르타오 등)',s:'',v:'실시간 확인'},
+];
+
+// render nav + days
+const nav=document.getElementById('nav'), daysEl=document.getElementById('days');
+DAYS.forEach((D,i)=>{
+  nav.insertAdjacentHTML('beforeend',`<a href="#day${i+1}"><b>Day ${i+1}</b><small>${D.dt.split('·')[0].trim()}</small></a>`);
+  const slots=D.slots.map(s=>{
+    if(s.fix) return `<div class="slot fix"><div class="tm">${s.tm}</div><div class="body-r"><div class="tag">${s.tag}</div><div class="nm">${s.nm}</div>${s.note?`<div class="note drive">${s.note}</div>`:''}</div></div>`;
+    const chips=(s.chips||[]).map(c=>`<span class="chip ${c[0]}">${c[1]}</span>`).join('');
+    const th=s.th&&THUMBS[s.th]?`<img class="thumb" src="data:image/jpeg;base64,${THUMBS[s.th]}" alt="${s.nm}" loading="lazy">`:'';
+    let links='';
+    if(s.map) links+=`<a href="${mapUrl(s.map[0],s.map[1])}" target="_blank" rel="noopener">📍 지도</a>`;
+    if(s.vid) links+=`<a href="https://youtu.be/${s.vid}" target="_blank" rel="noopener">▶ 영상</a>`;
+    if(s.map) links+=`<a href="https://search.naver.com/search.naver?ssc=tab.blog.all&query=${encodeURIComponent(s.nm+' 후기')}" target="_blank" rel="noopener">✍ 블로그</a>`;
+    const note=s.note?`<div class="note ${s.note[0]}">${s.note[1]}</div>`:'';
+    const alt=s.alt?`<div class="alt"><b>대안 · ${s.alt[0]}</b> — ${s.alt[1]}</div>`:'';
+    return `<div class="slot"><div class="tm">${s.tm}</div><div class="body-r">
+      <div class="tag">${s.tag}</div>
+      <div class="nm">${s.nm}${s.area?`<span class="area">${s.area}</span>`:''}</div>
+      ${th}
+      ${chips?`<div class="chips">${chips}</div>`:''}
+      ${s.why?`<div class="why">${s.why}</div>`:''}
+      ${note}
+      ${alt}
+      ${links?`<div class="lk">${links}</div>`:''}
+    </div></div>`;
+  }).join('');
+  daysEl.insertAdjacentHTML('beforeend',`<section class="day ${D.cls}" id="day${i+1}">
+    <div class="dhead"><div class="dn">${D.dn}</div><div class="dt">${D.dt}</div><div class="ds">${D.ds}</div>
+      <div class="dchips">${D.dchips.map(c=>`<span>${c}</span>`).join('')}</div></div>
+    <div class="body">${slots}</div></section>`);
+});
+
+document.getElementById('chk').innerHTML=DEADLINES.map(x=>`<div class="chk"><span class="d ${x.c}">${x.d}</span><div><b>${x.t}</b><div class="sub">${x.s}</div></div></div>`).join('');
+document.getElementById('bud').innerHTML=BUDGET.map(x=>`<div class="bud"><div class="l"><b>${x.l}</b>${x.s?`<small>${x.s}</small>`:''}</div><div class="v ${x.free?'free':''}">${x.v}</div></div>`).join('')
+ +`<div class="bud total"><div class="l"><b>합계</b><small>항공·숙소 제외 · 1인 실비</small></div><div class="v">실시간 확인</div></div>`;
+</script>
+</body>
+</html>

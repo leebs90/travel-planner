@@ -45,8 +45,16 @@ Claude.ai(모바일) 대화에서 이어받은 프로젝트. 사용자(병섭)�
 - 확정 일정 → 최종 일정표(예산 합계·예약 체크리스트) 출력 화면
 - 우천/웨이팅 대체 시나리오 자동 제안
 
+## 확정 일정표 (구현 완료, 2026.07)
+outputs/hokkaido_itinerary_v1.html — 랭킹/동선 초안을 **확정 일정**으로 굳힌 최종 산출물.
+설계 원칙 5개(①술은 밤 스스키노만·낮 운전자 음주0·주차선행 ②온천/사우나 매일 ③오픈런 붐빔회피 ④왕복운전≤2.5h·숙소1곳고정 ⑤수요일 휴무=오타루 목요일·시코쓰코 수요일)를 상단에 명시하고,
+Day1(화 삿포로밤)·Day2(수 시코쓰코 카누+비탕)·Day3(목 오타루·요이치 스시+위스키+운하)·Day4(금 오전+귀국) 타임라인 + 예약 데드라인 + 예상경비(무료만 사실, 나머지 실시간확인)로 구성.
+- 소스: scripts/itinerary_template.html (DAYS/DEADLINES/BUDGET 데이터 배열 + `__THUMBS__` 플레이스홀더). 출력 직접 수정 금지, 템플릿 고쳐 재생성.
+- 생성: `node -e`로 data/thumbs_all.json에서 사용 썸네일 12개만 필터 주입(파일 330KB). 검증: Playwright로 Day4·슬롯24·썸네일12 정상 확인.
+
 ## 파일 구조
-- outputs/sapporo_hot_ranking_v2.html — 현재 최신 산출물 (핫플 랭킹 보드 + 동선 엔진, 4단계 선택 → Day별 일정 초안). scripts/hotboard_template.html에 THUMBS 주입해 생성
+- outputs/hokkaido_itinerary_v1.html — 최종 확정 일정표 (위 참조). scripts/itinerary_template.html에서 생성
+- outputs/sapporo_hot_ranking_v2.html — 핫플 랭킹 보드 + 동선 엔진, 4단계 선택 → Day별 일정 초안. scripts/hotboard_template.html에 THUMBS 주입해 생성
 - outputs/hokkaido_planner_v2.html — 이전 이터레이션 (Day별 3택 플래너, 참고용)
 - scripts/hotboard_template.html — 랭킹 보드 템플릿 (__THUMBS__ 플레이스홀더에 data/thumbs_all.json 주입)
 - scripts/planner_template.html — 플래너 템플릿
