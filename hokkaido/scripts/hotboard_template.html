@@ -84,7 +84,72 @@ footer{font-size:11px;color:var(--faint);line-height:1.7;padding:16px 18px 0}
 .bar .label{font-size:11px;color:var(--sub)}
 .bar .amt{font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:700}
 .bar .amt b{color:var(--hot)}
-.bar .next{margin-left:auto;border:none;border-radius:12px;padding:11px 18px;font-family:inherit;font-size:13px;font-weight:700;background:var(--ink);color:#fff;cursor:pointer}
+.bar .next{margin-left:auto;border:none;border-radius:12px;padding:11px 18px;font-family:inherit;font-size:13px;font-weight:700;background:var(--blue);color:#fff;cursor:pointer}
+.bar .ghost{border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-family:inherit;font-size:12px;font-weight:600;background:var(--card);color:var(--sub);cursor:pointer}
+
+/* ===== 동선 엔진 화면 ===== */
+.route{position:fixed;inset:0;background:var(--bg);z-index:60;overflow-y:auto;display:none}
+.route.on{display:block;animation:fade .2s ease}
+.route .rwrap{max-width:680px;margin:0 auto;padding:0 0 80px}
+.rtop{position:sticky;top:0;z-index:5;background:rgba(245,247,250,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;gap:12px}
+.rtop .back{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px;font-family:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+.rtop .rt{font-size:15px;font-weight:700}
+.rtop .rt small{display:block;font-size:11px;color:var(--sub);font-weight:500;margin-top:1px}
+.rhero{padding:18px 18px 6px}
+.rhero .k{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;color:var(--blue);font-weight:700}
+.rhero h2{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:6px 0 4px}
+.rhero p{font-size:12.5px;color:var(--sub)}
+
+.clusters{display:flex;gap:8px;padding:10px 18px 4px;flex-wrap:wrap}
+.cchip{font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--sub)}
+.cchip em{font-style:normal;color:var(--blue);font-weight:700}
+
+.day{margin:14px 18px 0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(26,36,51,.04)}
+.dhead{padding:14px 16px;background:linear-gradient(90deg,var(--blue-soft),transparent)}
+.dhead .dd{font-size:16px;font-weight:700}
+.dhead .dd span{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--blue);font-weight:600;margin-left:7px}
+.dhead .dc{font-size:11.5px;color:var(--sub);margin-top:2px}
+.dhead .dc b{color:var(--warn);font-weight:600}
+
+.tl{list-style:none;padding:6px 0}
+.slot{display:flex;gap:12px;padding:11px 16px;border-top:1px solid var(--line);align-items:flex-start}
+.slot:first-child{border-top:none}
+.slot .tm{flex-shrink:0;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;color:var(--blue);min-width:44px;padding-top:2px}
+.slot.fix .tm{color:var(--faint)}
+.slot .sb{flex:1;min-width:0}
+.slot .sl{font-size:10.5px;color:var(--faint);font-weight:600;letter-spacing:.02em;margin-bottom:2px}
+.slot .snm{font-weight:600;font-size:14.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.slot .snm .tg{font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--blue-soft);color:var(--blue-deep)}
+.slot .snm .tier{font-size:12px}
+.slot .smeta{font-size:11.5px;color:var(--sub);margin-top:2px}
+.slot .smeta .st{color:var(--star);font-weight:600}
+.slot .swrap{font-size:11px;color:var(--warn);margin-top:2px}
+.slot .slk{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.slot .slk a{font-size:11px;color:var(--blue);border:1px solid var(--line);border-radius:8px;padding:3px 8px;background:var(--bg)}
+.slot .swap{flex-shrink:0;border:1px solid var(--line);background:var(--card);border-radius:8px;width:30px;height:30px;font-size:13px;cursor:pointer;color:var(--sub)}
+.slot .swap.act{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-deep)}
+.slot.fix{opacity:.85}
+.slot.fix .sb{color:var(--sub);font-size:13px}
+.slot.empty .sb{color:var(--faint);font-size:12.5px;font-style:italic}
+
+.bench{margin:8px 16px 14px;border-top:1px dashed var(--line);padding-top:10px}
+.bench .bt{font-size:11.5px;font-weight:700;color:var(--sub);margin-bottom:7px}
+.bcard{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:5px 10px;margin:0 6px 6px 0;cursor:pointer;transition:.15s}
+.bcard.hit{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-deep);box-shadow:0 0 0 2px var(--blue-soft)}
+.bcard .tier{font-size:12px}
+.bcard .st{color:var(--star);font-weight:600;font-size:10.5px}
+
+.rpanel{margin:16px 18px 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px}
+.rpanel h3{font-size:13px;font-weight:700;margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.rpanel .dl{display:flex;gap:9px;padding:7px 0;border-top:1px solid var(--line);font-size:12.5px}
+.rpanel .dl:first-of-type{border-top:none}
+.rpanel .dl .dw{flex-shrink:0;font-weight:700;color:var(--warn);font-family:'IBM Plex Mono',monospace;font-size:11.5px;min-width:96px}
+.rpanel .note{font-size:11.5px;color:var(--sub);margin-top:9px;line-height:1.55}
+.swaphint{position:fixed;left:0;right:0;bottom:0;background:var(--blue);color:#fff;text-align:center;padding:12px;font-size:12.5px;font-weight:600;z-index:70;cursor:pointer;display:none}
+.swaphint.on{display:block;animation:fade .15s}
+.empty-route{padding:60px 24px;text-align:center;color:var(--sub)}
+.empty-route b{color:var(--ink)}
+
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -111,9 +176,22 @@ footer{font-size:11px;color:var(--faint);line-height:1.7;padding:16px 18px 0}
       <div class="label">내 우선순위</div>
       <div class="amt"><span id="favN" style="font-size:13px">0</span><span id="favHint" style="font-size:11px;color:var(--faint);font-weight:500"> — 카드에서 우선순위를 골라보세요</span></div>
     </div>
-    <button class="next" id="copyFav">우선순위 복사</button>
+    <button class="ghost" id="copyFav">복사</button>
+    <button class="next" id="goRoute">동선 짜기 →</button>
   </div>
 </div>
+
+<!-- 동선 엔진 화면 -->
+<div class="route" id="route">
+  <div class="rwrap">
+    <div class="rtop">
+      <button class="back" id="routeBack">← 랭킹</button>
+      <div class="rt">동선 &middot; 일정 초안<small>8/18(화)–8/21(금) · 3박4일 · 성인 3인 · 렌터카</small></div>
+    </div>
+    <div id="routeBody"></div>
+  </div>
+</div>
+<div class="swaphint" id="swapHint"></div>
 
 <script>
 const THUMBS = __THUMBS__;
@@ -255,8 +333,248 @@ document.getElementById('copyFav').addEventListener('click',()=>{
   });
   txt+='\n\n→ 이 우선순위로 동선·일정 짜줘';
   navigator.clipboard.writeText(txt).then(()=>{
-    const b=document.getElementById('copyFav');b.textContent='복사 완료!';setTimeout(()=>b.textContent='우선순위 복사',2200);});
+    const b=document.getElementById('copyFav');b.textContent='완료!';setTimeout(()=>b.textContent='복사',2000);});
 });
+
+/* ==================== 동선 엔진 ==================== */
+// place_id·평점·영업시간은 CATS에서 그대로 사용. 좌표가 없어 지역(area)+이름으로 클러스터링한다.
+const byId=id=>{const [k,nm]=id.split(':');const c=CATS.find(x=>x.key===k);return {it:c.items.find(x=>x.nm===nm),cat:k,catNm:c.name};};
+function clusterOf(it){
+  const s=it.nm+' '+it.area;
+  if(/시코쓰|마루코마|조잔케이/.test(s)) return 'south';
+  if(/오타루|요이치|사카이마치|삼각시장/.test(s)) return 'otaru';
+  return 'sapporo';
+}
+const CLUSTER_NM={sapporo:'삿포로 시내',otaru:'오타루·요이치',south:'시코쓰코·조잔케이'};
+function closedOn(it,wd){ // wd: '수' 같은 요일 한 글자
+  const s=(it.warn||[]).join(' ')+' '+(it.why||'');
+  return s.includes(wd+'요일 휴무');
+}
+
+// 고정 일정 틀 (항공 시간 기준)
+const DAYS=[
+  {d:'Day 1',date:'8/18(화)',wd:'화',kind:'arrive'},
+  {d:'Day 2',date:'8/19(수)',wd:'수',kind:'trip'},
+  {d:'Day 3',date:'8/20(목)',wd:'목',kind:'trip'},
+  {d:'Day 4',date:'8/21(금)',wd:'금',kind:'depart'},
+];
+// 고정 이동/로지스틱 이벤트
+const FIXED={
+  arrive:[{tm:'17:00',t:'신치토세공항 도착 (OZ174)'},{tm:'17:40',t:'렌터카 픽업 → 삿포로'},{tm:'18:40',t:'호텔 체크인 · 주차 (음주 전 필수)'}],
+  depart:[{tm:'11:30',t:'렌터카 반납'},{tm:'12:30',t:'신치토세공항 도착'},{tm:'14:15',t:'귀국 KE766 탑승'}],
+};
+// 슬롯 틀: scope 'day'=그날 원정 클러스터 / 'sapporo'=삿포로(숙소 기반). opt=후보 없으면 생략
+const SLOTS={
+  arrive:[
+    {tm:'19:00',label:'저녁 · 스스키노',cats:['food'],scope:'sapporo'},
+    {tm:'21:30',label:'밤 한 잔 / 시메',cats:['cafe','food','act'],scope:'sapporo',opt:true},
+  ],
+  trip:[
+    {tm:'09:30',label:'오전',cats:['spot','act'],scope:'day'},
+    {tm:'12:30',label:'점심',cats:['food'],scope:'day',fallback:'sapporo'},
+    {tm:'14:30',label:'오후',cats:['act','cafe','spot'],scope:'day'},
+    {tm:'16:30',label:'늦오후',cats:['act','spot','cafe'],scope:'day',opt:true},
+    {tm:'19:00',label:'저녁 · 삿포로 복귀',cats:['food'],scope:'sapporo'},
+    {tm:'21:30',label:'밤 · 시메파르페/야경',cats:['cafe','act'],scope:'sapporo',opt:true},
+  ],
+  depart:[
+    {tm:'09:00',label:'아침 · 삿포로',cats:['food','cafe','spot'],scope:'sapporo'},
+  ],
+};
+// 예약 데드라인 (검증된 정보만)
+const DEADLINES={
+  '닛카 요이치 증류소':{w:'7/21(화) 09:15~',t:'투어 예약 오픈 · 선착순 (JST)'},
+  '이세즈시':{w:'2개월 전',t:'전화 예약제 (수요일 휴무)'},
+};
+
+let PLAN=null, swapSlot=null; // swapSlot: {day,slotIdx}
+
+function buildPlan(){
+  // 선택된 장소를 tier/cluster/cat과 함께 수집
+  const all=[...sel.entries()].map(([id,tier])=>{const b=byId(id);return {id,tier,it:b.it,cat:b.cat,catNm:b.catNm,cl:clusterOf(b.it)};}).filter(p=>p.it);
+  // 숙소는 슬롯 배치 대상이 아니라 '고정 숙소'로 분리
+  const stay=all.filter(p=>p.cat==='stay').sort((a,b)=>a.tier-b.tier||(b.it.star||0)-(a.it.star||0))[0]||null;
+  const picks=all.filter(p=>p.cat!=='stay');
+  // 원정 데이 클러스터 배정 (기본 Day2=오타루, Day3=시코쓰코) + 요일 휴무 회피
+  let d2='otaru',d3='south';
+  const otaruClosedWed=picks.some(p=>p.cl==='otaru'&&p.tier<=3&&closedOn(p.it,'수'));
+  const otaruClosedThu=picks.some(p=>p.cl==='otaru'&&p.tier<=3&&closedOn(p.it,'목'));
+  if(otaruClosedWed&&!otaruClosedThu){d2='south';d3='otaru';}
+  const dayCluster={'Day 2':d2,'Day 3':d3};
+
+  const used=new Set();
+  const rank=p=>p.tier*1000-(p.it.star||3.5)*10; // tier 우선, 평점 보조 (작을수록 우선)
+  function pick(slot,dayCl){
+    let cands=picks.filter(p=>!used.has(p.id)&&p.tier<=3&&slot.cats.includes(p.cat)&&(slot.scope==='sapporo'?p.cl==='sapporo':p.cl===dayCl));
+    if(!cands.length&&slot.fallback==='sapporo') cands=picks.filter(p=>!used.has(p.id)&&p.tier<=3&&slot.cats.includes(p.cat)&&p.cl==='sapporo');
+    if(!cands.length) return null;
+    cands.sort((a,b)=>rank(a)-rank(b));
+    const chosen=cands[0]; used.add(chosen.id); return chosen;
+  }
+  const days=DAYS.map(dref=>{
+    const dayCl=dayCluster[dref.d]||'sapporo';
+    const slots=SLOTS[dref.kind].map(s=>({...s,fill:pick(s,dayCl)})).filter(s=>s.fill||!s.opt);
+    return {...dref,dayCl,slots};
+  });
+  // 남은 선택 = 벤치 (배치 못 된 tier1~3 + 전체 tier4)
+  const bench=picks.filter(p=>!used.has(p.id));
+  return {days,dayCluster,bench,picks,stay};
+}
+
+function tierEmoji(t){return TIERS.find(x=>x.t===t).e;}
+function metaLine(it){
+  if(it.stTxt) return it.stTxt;
+  if(it.star) return `<span class="st">★${it.star.toFixed(1)}</span> · 리뷰 ${it.rev.toLocaleString()}`;
+  return '';
+}
+function slotHTML(day,s,idx){
+  if(!s.fill){
+    return `<li class="slot empty"><span class="tm">${s.tm}</span><div class="sb"><div class="sl">${s.label}</div>후보를 더 골라 이 슬롯을 채워보세요</div></li>`;
+  }
+  const p=s.fill,it=p.it;
+  const warn=(it.warn||[]).map(w=>`⚠ ${w}`).join(' · ');
+  const yt=it.vids&&it.vids[0]?`<a href="https://youtu.be/${it.vids[0].id}" target="_blank" rel="noopener">▶ 영상</a>`:'';
+  return `<li class="slot" data-day="${day.d}" data-slot="${idx}">
+    <span class="tm">${s.tm}</span>
+    <div class="sb">
+      <div class="sl">${s.label}</div>
+      <div class="snm"><span class="tier">${tierEmoji(p.tier)}</span>${it.nm}<span class="tg">${p.catNm}</span></div>
+      <div class="smeta">${metaLine(it)} · <span style="color:var(--faint)">${it.area}</span></div>
+      ${warn?`<div class="swrap">${warn}</div>`:''}
+      <div class="slk">${yt}<a href="${mapUrl(it)}" target="_blank" rel="noopener">📍 지도</a></div>
+    </div>
+    <button class="swap" data-swap="${day.d}|${idx}" title="교체">🔄</button>
+  </li>`;
+}
+function benchHTML(day,list){
+  if(!list.length) return '';
+  const cards=list.map(p=>`<span class="bcard" data-bench="${p.id}"><span class="tier">${tierEmoji(p.tier)}</span>${p.it.nm}${p.it.star?`<span class="st">★${p.it.star.toFixed(1)}</span>`:''}</span>`).join('');
+  return `<div class="bench"><div class="bt">🔄 대체 후보 · 벤치 <span style="color:var(--faint);font-weight:500">(카드를 눌러 위 일정과 교체)</span></div>${cards}</div>`;
+}
+
+function renderRoute(){ PLAN=buildPlan(); swapSlot=null; drawPlan(); }
+function redrawRoute(){ drawPlan(); }
+function drawPlan(){
+  const body=document.getElementById('routeBody');
+  if(!PLAN.picks.length){
+    body.innerHTML=`<div class="empty-route"><b>아직 고른 곳이 없어요.</b><br>랭킹에서 🔥👍📍🤔로 마음의 온도를 표시해 주세요.</div>`;
+    return;
+  }
+  const nA=PLAN.picks.filter(p=>p.tier===1).length;
+  const clSet=[...new Set(PLAN.picks.filter(p=>p.tier<=3).map(p=>p.cl))];
+  let h=`<div class="rhero">
+    <div class="k">PRIORITY → ROUTE</div>
+    <h2>우선순위대로 짠 4일 초안</h2>
+    <p>🔥 앵커 ${nA}곳을 지역별로 Day에 배치하고, 👍·📍을 빈 시간에 채웠습니다. 🤔와 남는 곳은 각 Day 아래 <b>벤치</b>로 대기 — 카드를 눌러 언제든 교체하세요.</p>
+  </div>
+  <div class="clusters">
+    <span class="cchip">Day2 <em>${CLUSTER_NM[PLAN.dayCluster['Day 2']]}</em></span>
+    <span class="cchip">Day3 <em>${CLUSTER_NM[PLAN.dayCluster['Day 3']]}</em></span>
+    <span class="cchip">숙소 고정 <em>${PLAN.stay?PLAN.stay.it.nm:'스스키노'}</em></span>
+  </div>`;
+
+  PLAN.days.forEach(day=>{
+    const clLabel=day.kind==='trip'?` · ${CLUSTER_NM[day.dayCl]}`:(day.kind==='arrive'?' · 삿포로 도착':' · 삿포로 · 귀국');
+    // 요일 휴무 경고
+    const closedWarn=day.slots.filter(s=>s.fill&&closedOn(s.fill.it,day.wd)).map(s=>s.fill.it.nm);
+    // 이 Day의 벤치: trip이면 그 클러스터, arrive/depart/기타는 sapporo
+    const benchCl=day.kind==='trip'?day.dayCl:'sapporo';
+    const dayBench=PLAN.bench.filter(p=>p.cl===benchCl);
+    const fixed=(FIXED[day.kind]||[]);
+    h+=`<div class="day">
+      <div class="dhead">
+        <div class="dd">${day.d}<span>${day.date}</span></div>
+        <div class="dc">${day.kind==='trip'?'삿포로 → '+CLUSTER_NM[day.dayCl]+' 왕복':clLabel.replace(' · ','')}${closedWarn.length?` · <b>⚠ ${closedWarn.join(', ')} ${day.wd}요일 휴무 확인</b>`:''}</div>
+      </div>
+      <ul class="tl">`;
+    // 도착일 고정 이벤트 먼저
+    if(day.kind==='arrive') fixed.forEach(f=>h+=`<li class="slot fix"><span class="tm">${f.tm}</span><div class="sb">${f.t}</div></li>`);
+    day.slots.forEach((s,i)=>h+=slotHTML(day,s,i));
+    if(day.kind==='depart') fixed.forEach(f=>h+=`<li class="slot fix"><span class="tm">${f.tm}</span><div class="sb">${f.t}</div></li>`);
+    h+=`</ul>${benchHTML(day,dayBench)}</div>`;
+  });
+
+  // 그 외 벤치(남는 클러스터) — 어느 Day에도 안 붙은 것
+  const shownBench=new Set();
+  PLAN.days.forEach(day=>{const bc=day.kind==='trip'?day.dayCl:'sapporo';PLAN.bench.filter(p=>p.cl===bc).forEach(p=>shownBench.add(p.id));});
+  const rest=PLAN.bench.filter(p=>!shownBench.has(p.id));
+  if(rest.length){
+    h+=`<div class="day"><div class="dhead"><div class="dd">기타 후보</div><div class="dc">아직 Day가 정해지지 않은 곳</div></div>${benchHTML({d:'기타'},rest)}</div>`;
+  }
+
+  // 예약·요금 패널
+  const dlItems=PLAN.picks.filter(p=>p.tier<=3&&DEADLINES[p.it.nm]);
+  h+=`<div class="rpanel"><h3>🗓 예약 데드라인 · 요금</h3>`;
+  h+=`<div class="dl"><span class="dw">즉시</span><span>항공 · 호텔(스스키노) · 렌터카(시엔타급) 예약 확정</span></div>`;
+  dlItems.forEach(p=>{const d=DEADLINES[p.it.nm];h+=`<div class="dl"><span class="dw">${d.w}</span><span><b>${p.it.nm}</b> — ${d.t}</span></div>`;});
+  h+=`<div class="note">개별 요금은 각 장소의 <b>아고다·클룩·구글맵</b> 링크에서 실시간 확인하세요. (환율 100엔≈915원, 2026.07 조사 시점 기준 · 미검증 금액은 임의 표기하지 않았습니다.)</div></div>`;
+
+  h+=`<div style="text-align:center;padding:22px 18px 0"><button class="ghost" id="copyPlan" style="padding:11px 20px">📋 이 일정 텍스트로 복사</button></div>`;
+  body.innerHTML=h;
+}
+
+// 화면 전환
+document.getElementById('goRoute').addEventListener('click',()=>{
+  renderRoute();
+  document.getElementById('route').classList.add('on');
+  document.body.style.overflow='hidden';
+  window.scrollTo(0,0);
+});
+document.getElementById('routeBack').addEventListener('click',closeRoute);
+function closeRoute(){document.getElementById('route').classList.remove('on');document.getElementById('swapHint').classList.remove('on');document.body.style.overflow='';swapSlot=null;}
+
+// 교체(스왑) 상호작용
+document.getElementById('route').addEventListener('click',e=>{
+  const sw=e.target.closest('[data-swap]');
+  if(sw){
+    const [d,i]=sw.dataset.swap.split('|');
+    if(swapSlot&&swapSlot.d===d&&swapSlot.i==i){clearSwap();return;}
+    clearSwap();
+    swapSlot={d,i:+i};sw.classList.add('act');
+    highlightBench(d);
+    const slot=PLAN.days.find(x=>x.d===d).slots[+i];
+    const hint=document.getElementById('swapHint');
+    hint.textContent=`"${slot.fill?slot.fill.it.nm:'빈 슬롯'}" 자리에 넣을 벤치 카드를 누르세요 (취소하려면 여기를 탭)`;
+    hint.classList.add('on');
+    return;
+  }
+  const bc=e.target.closest('[data-bench]');
+  if(bc&&swapSlot){doSwap(bc.dataset.bench);return;}
+});
+document.getElementById('swapHint').addEventListener('click',clearSwap);
+function clearSwap(){swapSlot=null;document.querySelectorAll('.swap.act').forEach(x=>x.classList.remove('act'));document.querySelectorAll('.bcard.hit').forEach(x=>x.classList.remove('hit'));document.getElementById('swapHint').classList.remove('on');}
+function highlightBench(d){
+  const slot=PLAN.days.find(x=>x.d===d).slots[swapSlot.i];
+  document.querySelectorAll('[data-bench]').forEach(el=>{
+    const p=PLAN.bench.find(x=>x.id===el.dataset.bench);
+    const ok=p&&slot.cats.includes(p.cat)&&(slot.scope==='sapporo'?p.cl==='sapporo':p.cl===(PLAN.days.find(x=>x.d===d).dayCl));
+    if(ok) el.classList.add('hit');
+  });
+}
+function doSwap(benchId){
+  const day=PLAN.days.find(x=>x.d===swapSlot.d);const slot=day.slots[swapSlot.i];
+  const bp=PLAN.bench.find(x=>x.id===benchId);
+  const ok=slot.cats.includes(bp.cat)&&(slot.scope==='sapporo'?bp.cl==='sapporo':bp.cl===day.dayCl);
+  if(!ok){alert('이 슬롯과 종류/지역이 맞지 않아요. 파란색으로 표시된 카드만 교체할 수 있어요.');return;}
+  const old=slot.fill; slot.fill=bp;
+  PLAN.bench=PLAN.bench.filter(x=>x.id!==benchId); if(old) PLAN.bench.push(old);
+  clearSwap();
+  redrawRoute(); // sel 우선순위는 유지, 화면만 다시 그림
+}
+
+// 일정 텍스트 복사
+document.getElementById('route').addEventListener('click',e=>{
+  if(!e.target.closest('#copyPlan')) return;
+  let txt='🗺 홋카이도 4일 일정 초안 (8/18–21, 3인)\n';
+  PLAN.days.forEach(day=>{
+    txt+=`\n■ ${day.d} ${day.date}${day.kind==='trip'?' · '+CLUSTER_NM[day.dayCl]:''}\n`;
+    if(day.kind==='arrive')(FIXED.arrive).forEach(f=>txt+=`  ${f.tm} ${f.t}\n`);
+    day.slots.forEach(s=>{if(s.fill)txt+=`  ${s.tm} [${s.label}] ${tierEmoji(s.fill.tier)} ${s.fill.it.nm}\n`;});
+    if(day.kind==='depart')(FIXED.depart).forEach(f=>txt+=`  ${f.tm} ${f.t}\n`);
+  });
+  navigator.clipboard.writeText(txt).then(()=>{const b=document.getElementById('copyPlan');b.textContent='복사 완료!';setTimeout(()=>b.textContent='📋 이 일정 텍스트로 복사',2000);});
+});
+
 renderBar();
 </script>
 </body>
